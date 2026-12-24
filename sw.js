@@ -1,4 +1,4 @@
-const CACHE_NAME='add-one-v15-weekend-progress';
+const CACHE_NAME='add-one-v18-daily-cta';
 const CORE_ASSETS=[
   './',
   './index.html',
@@ -14,12 +14,14 @@ const CORE_ASSETS=[
   './install.js',
   './vocabulary.js',
   './celebration.js',
-  './weekend.js',
-  './weekend.css',
   './master-bank.json',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png'
 ];
+
 
 self.addEventListener('install',event=>{
   event.waitUntil(

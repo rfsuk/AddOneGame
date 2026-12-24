@@ -17,15 +17,18 @@
   function shareResult(result,base='https://rfsuk.github.io/AddOneGame/'){
     const daily=result.mode==='daily'||result.mode==='archive';
     const count=result.results.length,solved=result.results.filter(r=>r.correct).length;
-    const label=daily?(count===5?'Quick Daily':'Full Daily')+' · '+result.date:
-      ({run:'Classic',chill:'Chill',sudden:'Sudden Death'}[result.mode]||'Practice');
+    const label=daily?'Daily · '+result.date:
+      ({run:'Classic',chill:'Chill',rush:'60s Rush',sudden:'Sudden Death'}[result.mode]||'Practice');
     const url=new URL(base);url.search='';url.hash='';
     if(daily){
       for(const [key,value] of Object.entries({challenge:result.date,difficulty:result.diff,length:count,score:result.score,solved})) url.searchParams.set(key,String(value));
     }
     const cells=result.results.map(r=>r.correct?(r.hinted?'🟨':'🟩'):'⬜');
     const rows=[];for(let i=0;i<cells.length;i+=5) rows.push(cells.slice(i,i+5).join(''));
-    const text=['Add One — '+label,`${solved}/${count} solved · ${result.score.toLocaleString('en-GB')} points`,
+    const summaryLine=result.mode==='rush'
+      ? `${solved} solved · ${result.score.toLocaleString('en-GB')} points`
+      : `${solved}/${count} solved · ${result.score.toLocaleString('en-GB')} points`;
+    const text=['Add One — '+label,summaryLine,
       ({mix:'Mixed',easy:'Easy',medium:'Medium',hard:'Hard'}[result.diff]||'Mixed')+' · '+(result.mode==='chill'?'No timer':(result.durationMs/1000).toFixed(1)+'s'),
       rows.join('\n'),'🟩 Solved · 🟨 With hint · ⬜ Revealed',daily?'Try the same challenge:':'Play Add One:',url.href].join('\n');
     return {title:'Add One — '+label,text,url:url.href};

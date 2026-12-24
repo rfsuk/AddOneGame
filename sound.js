@@ -1,6 +1,8 @@
 /* A small acoustic palette: felt taps, ceramic contacts, and damped mallets. */
 (function(root){
   const D=293.6648,A=440,F=369.9944;
+  // D-major pentatonic ratios for streak pitch climb (D, E, F#, A, B, D', E', F#', A', B').
+  const streakScale=[1,9/8,5/4,3/2,5/3,2,9/4,5/2,3,10/3];
   const note=(freq,at,duration,gain)=>({voice:'mallet',freq,at,duration,gain});
   const noise=(at,duration,gain,freq=1100)=>({voice:'noise',at,duration,gain,freq});
   const body=(freq,at,duration,gain)=>({voice:'body',freq,at,duration,gain});
@@ -25,12 +27,19 @@
     complete:[note(D/2,.01,.8,.04),note(D,.01,.65,.055),note(D*2,.02,.32,.065),note(F*2,.16,.35,.06),note(A*2,.30,.4,.055),chime(D*4,.48,.6,.035),note(A*2,.72,.35,.045),note(F*2,.88,.35,.04),note(D*2,1.04,.75,.065),note(F*2,1.04,.68,.028),note(A*2,1.04,.68,.025),chime(D*4,1.14,.7,.016)],
     best:[note(D*2,0,.27,.06),note(A*2,.09,.28,.04)],
     transition:[noise(0,.055,.05,750)],
-    preview:[noise(0,.024,.095,1250),note(D*2,.12,.22,.065),note(F*2,.17,.22,.045),note(A*2,.22,.24,.03)]
+    preview:[noise(0,.024,.095,1250),note(D*2,.12,.22,.065),note(F*2,.17,.22,.045),note(A*2,.22,.24,.03)],
+    timeBonus:[chime(A*2,0,.18,.04),chime(D*4,.055,.22,.03)]
   };
-  function plan(kind,variation=0){
+  function plan(kind,variation=0,streakStep=0){
     const key=kind==='fast'?'solve':kind==='streak'?'streak3':kind;
     const delta=[-.025,.012,0,.022,-.012,.007][Math.abs(variation)%6];
-    return (cues[key]||[]).map(event=>({...event,freq:event.freq*(key==='key'?1+delta:1),gain:event.gain*(key==='key'?1+delta*.7:1)}));
+    const climb=(key==='solve'&&streakStep>1)?streakScale[Math.min(streakStep-1,streakScale.length-1)]:1;
+    // Keep climbed frequencies comfortably in the acoustic mallet sweet spot.
+    const ratio=climb>1?Math.min(1.68,1+(climb-1)*.32):1;
+    return (cues[key]||[]).map(event=>{
+      const musical=event.voice==='mallet'||event.voice==='chime';
+      return {...event,freq:event.freq*(key==='key'?1+delta:musical?ratio:1),gain:event.gain*(key==='key'?1+delta*.7:1)};
+    });
   }
   function noiseBuffer(ctx,duration=.25,seed=917){
     const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate),data=buffer.getChannelData(0);
@@ -38,11 +47,11 @@
     for(let i=0;i<data.length;i++){value=(Math.imul(value,1664525)+1013904223)>>>0;data[i]=(value/4294967296)*2-1;}
     return buffer;
   }
-  function createEngine(ctx,{destination=ctx.destination,volume=.68}={}){
-    const master=ctx.createGain(),compressor=ctx.createDynamicsCompressor();
+  function createEngine(ctx,{destination=ctx.destination,volume=1}={}){
+    const master=ctx.createGain(),makeup=ctx.createGain(),compressor=ctx.createDynamicsCompressor();
     const dry=ctx.createGain(),music=ctx.createGain(),send=ctx.createGain(),room=ctx.createConvolver();
-    master.gain.value=volume;compressor.threshold.value=-12;compressor.knee.value=12;compressor.ratio.value=2.5;compressor.attack.value=.003;compressor.release.value=.12;
-    dry.connect(master);music.connect(master);music.connect(send);send.gain.value=.10;send.connect(room);room.connect(master);master.connect(compressor);compressor.connect(destination);
+    master.gain.value=volume;makeup.gain.value=2.4;compressor.threshold.value=-12;compressor.knee.value=12;compressor.ratio.value=2.5;compressor.attack.value=.003;compressor.release.value=.12;
+    dry.connect(makeup);music.connect(makeup);music.connect(send);send.gain.value=.12;send.connect(room);room.connect(makeup);makeup.connect(master);master.connect(compressor);compressor.connect(destination);
     const impulse=ctx.createBuffer(2,Math.ceil(ctx.sampleRate*.19),ctx.sampleRate);
     for(let channel=0;channel<2;channel++){
       const out=impulse.getChannelData(channel),random=noiseBuffer(ctx,.19,312+channel*79).getChannelData(0);
@@ -64,7 +73,7 @@
         for(const source of voice.sources){try{source.stop(now+fade+.002);}catch{}}
       }
     }
-    function play(kind,{delay=0,isolated=false,soft=false}={}){
+    function play(kind,{delay=0,isolated=false,soft=false,streak=0}={}){
       const now=ctx.currentTime;
       if(!isolated && kind==='key' && now-lastKey<.018)return false;
       if(kind==='key')lastKey=now;
@@ -72,8 +81,8 @@
       if(!isolated && resolutions.has(kind)){stop({event:'word1',fade:.01});stop({event:'hint',fade:.008});stop({group:'reward',fade:.018});}
       if(!isolated && kind==='unlock')stop({group:'reward',fade:.016});
       if(!isolated && voices.size>28)stop({group:'typing',fade:.006});
-      const group=['key','delete'].includes(kind)?'typing':['word1','wrong','hint','transition','equip'].includes(kind)?'interaction':'reward';
-      for(const event of plan(kind,keyNumber++)){
+      const group=['key','delete'].includes(kind)?'typing':['word1','wrong','hint','transition','equip','timeBonus'].includes(kind)?'interaction':'reward';
+      for(const event of plan(kind,keyNumber++,streak)){
         const musical=event.voice==='mallet'||event.voice==='chime';
         const at=now+Math.max(0,delay)+event.at,duration=event.duration;
         const amp=ctx.createGain(),sources=[],filters=[];

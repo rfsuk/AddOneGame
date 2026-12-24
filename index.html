@@ -7,7 +7,7 @@
 <meta name="description" content="Solve a clue, then transform the answer by adding one, two, or three letters." />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>Add One</title>
 <style>
 *{box-sizing:border-box}html,body{min-height:100%;margin:0}body{overflow-x:hidden;color:var(--t);background:var(--bg)}
@@ -71,7 +71,6 @@
 <link rel="stylesheet" href="feel.css" />
 <link rel="stylesheet" href="chill.css" />
 <link rel="stylesheet" href="motion.css" />
-<link rel="stylesheet" href="weekend.css" />
 
 
 </head>
@@ -80,7 +79,7 @@
   <div class="top">
     <div class="row">
       <div>
-        <div class="brand"><span class="brandMark" aria-hidden="true">+</span><div class="h1">add one.</div></div>
+        <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Add One Home"><span class="brandMark" aria-hidden="true">+</span><div class="h1">add one.</div></div>
         <p class="sub">Turn one word into another by adding one, two, or three letters.</p>
       </div>
       <div id="streakMeter" class="streakMeter hidden" aria-live="polite">
@@ -94,8 +93,9 @@
     </div>
     <div class="gameHeaderStrip">
       <div class="gameHeaderControls">
-        <button id="homeIcon" class="ghost hidden" aria-label="Home">←</button>
-        <button id="soundToggleGame" class="ghost iconBtn soundIcon" aria-label="Sound off" title="Sound off">🔇</button><span id="modeTag" class="modeTag hidden">Chill</span>
+        <button id="homeIcon" class="ghost exitBtn hidden" aria-label="Exit game">← Exit</button>
+        <button id="pauseBtn" class="ghost iconBtn hidden" aria-label="Pause game" title="Pause game"></button>
+        <button id="soundToggleGame" class="ghost iconBtn soundIcon" aria-label="Sound on" title="Sound on">🔊</button><span id="modeTag" class="modeTag hidden">Chill</span>
       </div>
       <div class="progress" id="prog"></div>
     </div>
@@ -111,12 +111,6 @@
   <div id="dailyStatus" class="dailyStatus hidden"></div>
   <button id="how" class="ghost">How to play ↗</button>
 </div>
-<section id="weekendLead" class="weekendLead hidden" aria-labelledby="weekendTitle">
-  <div class="eyebrow">Saturday &amp; Sunday</div>
-  <h1 id="weekendTitle">Weekend Chain</h1>
-  <p id="weekendDescription"></p>
-  <button id="playWeekend" class="primary">Play chain →</button>
-</section>
 <div class="hero">
   <div class="eyebrow">A word game with a twist.</div>
   <h1>Small addition.<br><em>New possibilities.</em></h1>
@@ -130,12 +124,13 @@
 <div class="dailyInvitation"><div><div class="eyebrow" id="dailyDate"></div><b id="dailyHeadline">Your daily challenge.</b><p id="dailyRitual">Ten word transformations. One fresh challenge.</p></div><span class="dailyStamp" aria-hidden="true">✳</span></div>
 <div id="bankStatus" class="bankStatus hidden"></div>
 <div class="modeCards" role="group" aria-label="Game mode">
-  <button class="modeCard" data-mode="daily" aria-pressed="true"><span>Daily</span><small>A fresh set each day</small></button>
+  <button class="modeCard" data-mode="daily" aria-pressed="true"><span>Daily</span><small>A fresh set of ten</small></button>
   <button class="modeCard" data-mode="run" aria-pressed="false"><span>Classic</span><small>Ten fresh puzzles</small></button>
+  <button class="modeCard" data-mode="rush" aria-pressed="false"><span>60s Rush</span><small>Chain solves. +4s each.</small></button>
   <button class="modeCard" data-mode="chill" aria-pressed="false"><span>Chill</span><small>No clock. Your pace.</small></button>
   <button class="modeCard" data-mode="sudden" aria-pressed="false"><span>Sudden death</span><small>15 seconds. One life.</small></button>
 </div>
-<select id="modeSelect" class="hidden" aria-label="Game mode"><option value="daily" selected>Daily</option><option value="run">Classic</option><option value="chill">Chill</option><option value="sudden">Sudden Death</option></select>
+<select id="modeSelect" class="hidden" aria-label="Game mode"><option value="daily" selected>Daily</option><option value="run">Classic</option><option value="rush">60s Rush</option><option value="chill">Chill</option><option value="sudden">Sudden Death</option></select>
 <div class="actions homeActions">
   <div class="difficultyRow"><span>Difficulty</span><div id="diffButtons" class="difficultyButtons" role="group" aria-label="Difficulty">
     <button class="ghost" data-diff="easy">Easy</button><button class="ghost" data-diff="medium">Medium</button><button class="ghost" data-diff="hard">Hard</button><button class="ghost active" data-diff="mix">Mixed</button>
@@ -188,19 +183,11 @@
         <div class="rowb" id="row1"><div class="lbl"><span id="wordOneLabel">Word 1</span><span class="hint" id="h1"></span></div><div id="t1" class="tiles"></div></div>
         <div class="transformRail" id="transformRail"><span id="puzzleMeta">Puzzle 1/10</span></div>
         <div class="rowb" id="row2"><div class="lbl"><span>Word 2</span><span class="hint" id="h2"></span></div><div id="t2" class="tiles"></div></div>
-        <form id="weekendAnswerForm" class="weekendAnswerForm hidden">
-          <label for="weekendAnswer">Type the whole word</label>
-          <div class="weekendAnswerRow">
-            <input id="weekendAnswer" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cl2 puzzleMeta weekendHint">
-            <button class="primary" type="submit">Check</button>
-          </div>
-          <p id="weekendHint" class="sub" aria-live="polite"></p>
-        </form>
       </div>
-      <div id="playTip" class="playTip hidden">Solve Word 1 first, then complete Word 2 using the + slots.</div>
+      <div id="playTip" class="playTip hidden">Solve Word 1 first, or tap Word 2 to jump ahead.</div>
       <div id="revelation" class="revelation hidden"><div><span class="eyebrow">THE CONNECTION</span><p id="revelationText" role="status" aria-live="polite" aria-atomic="true"></p></div><button id="replayRevelation" class="ghost" aria-label="Replay the answer transformation">Replay ↻</button></div>
       <div class="resultBar">
-        <span id="solveGain" class="solveGain hidden" aria-hidden="true"></span><div id="fb" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <span id="solveGain" class="solveGain hidden" aria-hidden="true"></span><span id="solveBadge" class="solveBadge hidden" aria-hidden="true"></span><div id="fb" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
         
       </div>
     </div>
@@ -209,11 +196,27 @@
   <div class="kbwrap"><div class="kb"><div class="krow" id="kr1"></div><div class="krow" id="kr2"></div><div class="krow" id="kr3"></div><button id="next" class="primary contextualNext hidden" disabled>Next →</button></div></div>
 </div>
 
-<div id="weekendResult" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="weekendResultTitle">
-  <div class="sheet" tabindex="-1">
-    <div class="row"><h2 id="weekendResultTitle">Weekend Chain</h2><button id="weekendResultClose" class="ghost">Close</button></div>
-    <p id="weekendResultSummary"></p>
-    <ol id="weekendResultLinks" class="weekendResultLinks"></ol>
+<div id="pauseModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pauseTitle">
+  <div class="sheet pauseSheet" tabindex="-1">
+    <div class="eyebrow">PAUSED</div>
+    <h2 id="pauseTitle">Take a breather.</h2>
+    <p class="sub">The clock is frozen and the board is hidden until you’re ready.</p>
+    <div class="actions">
+      <button id="resumeGame" class="primary">Resume →</button>
+      <button id="pauseHome" class="ghost">Exit to Home</button>
+    </div>
+  </div>
+</div>
+
+<div id="exitModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="exitTitle">
+  <div class="sheet pauseSheet" tabindex="-1">
+    <div class="eyebrow">LEAVE RUN</div>
+    <h2 id="exitTitle">Exit this game?</h2>
+    <p class="sub">Your progress in the current run won’t be saved.</p>
+    <div class="actions">
+      <button id="exitStay" class="primary">Keep playing</button>
+      <button id="exitConfirm" class="ghost">Exit to Home</button>
+    </div>
   </div>
 </div>
 
@@ -228,10 +231,10 @@
     <div class="miniGrid" id="mgrid" aria-label="Puzzle outcomes"></div>
     <div id="resultDetails"></div>
     <div class="actions">
-      <button id="again" class="primary">Play again</button>
-      <button id="submitScoreBtn" class="success">Submit score</button>
+      <button id="again" class="primary heroAction">Play again</button>
       <button id="copy" class="ghost">Share results</button>
       <button id="saveCard" class="ghost">Save result card</button>
+      <button id="submitScoreBtn" class="ghost">Submit score</button>
       <button id="mhome" class="ghost">Home</button>
     </div>
     <div id="shareStatus" class="shareStatus" role="status" aria-live="polite"></div>
@@ -248,7 +251,7 @@
   <option value="all" selected>All</option>
   <option value="run">Classic</option>
   <option value="daily">Daily</option>
-  <option value="dailyQuick">Quick Daily</option>
+  <option value="rush">60s Rush</option>
   <option value="archive">Archive</option>
   <option value="chill">Chill</option>
   <option value="sudden">Sudden Death</option>
@@ -266,7 +269,6 @@
 <script src="install.js"></script>
 <script src="vocabulary.js"></script>
 <script src="celebration.js"></script>
-<script src="weekend.js"></script>
 <script>
 (()=>{
   const $=id=>document.getElementById(id);
@@ -275,12 +277,12 @@
     get:k=>{try{return localStorage?localStorage.getItem(k):mem[k]??null}catch{return mem[k]??null}},
     set:(k,v)=>{try{localStorage?localStorage.setItem(k,v):mem[k]=v}catch{mem[k]=v}}
   };
-  let weekendChain=null;
-  let weekendProgress=null;
 
   // -------------------- Config --------------------
   const ROUND_RUN=60000;
   const ROUND_SUDDEN=15000;
+  const ROUND_RUSH=60000;
+  const RUSH_BONUS_MS=4000;
   const BASE=1000;
   const LSK_PUZ='aol_puz_cache';
 const LSK_LEAD='aol_lead';
@@ -324,9 +326,28 @@ function iconSvg(name){
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
     moon:'<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/>',
     sound:'<path d="M11 4 5 9H2v6h3l6 5V4Zm4 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
-    mute:'<path d="M11 4 5 9H2v6h3l6 5V4Zm5 5 6 6m0-6-6 6"/>'
+    mute:'<path d="M11 4 5 9H2v6h3l6 5V4Zm5 5 6 6m0-6-6 6"/>',
+    pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
   };
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.sun)+'</svg>';
+}
+
+function animateNumber(el,from,to,duration=280,format=n=>String(n)){
+  if(!el) return;
+  if(el._countRaf) cancelAnimationFrame(el._countRaf);
+  if(prefersReducedMotion()||from===to||typeof requestAnimationFrame!=='function'){
+    el.textContent=format(to);
+    return;
+  }
+  const start=performance.now();
+  const step=now=>{
+    const t=Math.min(1,(now-start)/duration);
+    const eased=1-Math.pow(1-t,3);
+    el.textContent=format(Math.round(from+(to-from)*eased));
+    if(t<1) el._countRaf=requestAnimationFrame(step);
+    else{el._countRaf=0;el.textContent=format(to);}
+  };
+  el._countRaf=requestAnimationFrame(step);
 }
 
 function refreshRitual(){
@@ -334,10 +355,10 @@ function refreshRitual(){
   const date=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'Europe/London'}).format(new Date());
   set('dailyDate',date);
   const done=isDailyDone(selectedDifficulty());
-  set('dailyHeadline',done?'Daily complete. Nicely done.':isDailyDone(selectedDifficulty(),5)?'Quick Daily complete. Nicely done.':'Your daily challenge.');
+  set('dailyHeadline',done?'Daily complete. Nicely done.':'Your daily challenge.');
   const current=st.lastDailyDate===todayLondon() || st.lastDailyDate===ydayLondon();
   const days=current?(st.dailyStreak||0):0;
-  set('dailyRitual',done?'Today’s full set is complete. New puzzles tomorrow.':days>0?days+'-day daily streak. Five puzzles keeps it going.':'Finish after five, or stay for all ten.');
+  set('dailyRitual',done?'Today’s ten-puzzle set is complete. New puzzles tomorrow.':days>0?days+'-day daily streak. Ten puzzles to keep it going.':'Ten word transformations. One fresh challenge.');
   renderFinishes();
 }
 
@@ -363,7 +384,9 @@ function renderFinishes(){
   document.body.dataset.finish=selected;
   set('collectionCount',Object.keys(earned).filter(id=>AddOneFinishes.catalog.some(f=>f.id===id)).length+' / '+AddOneFinishes.catalog.length);
   const name=AddOneFinishes.catalog.find(f=>f.id===selected).name;
-  set('equippedFinish',name+' equipped');
+  const values=AddOneFinishes.metrics(getStats(),getAchievements(),getHistory());
+  const next=AddOneFinishes.nearest(values,earned);
+  set('equippedFinish',next?name+' equipped · '+next.remainingText+' for '+next.finish.name:name+' equipped · Collection complete');
 }
 
 function openCollection(id,fromResults=false){
@@ -411,7 +434,7 @@ function renderCollection(){
     const word=preview.querySelector('.previewWord');word.replaceChildren();
     for(const letter of ['F','L','O','U','R']){const tile=document.createElement('span');tile.className='sampleTile '+(letter==='L'?'added':'finishSurface');tile.textContent=letter;word.appendChild(tile);}
     if(!prefersReducedMotion()) word.children[1].animate([{opacity:0,transform:'translateY(-12px) scale(.75)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
-    sfx('lock');set('collectionStatus','FOUR becomes FLOUR. Previewing '+finish.name+'.');
+    sfx('word1');set('collectionStatus','FOUR becomes FLOUR. Previewing '+finish.name+'.');
   };
   preview.appendChild(tryFinish);
   if(open && finish.metric!=='free'){
@@ -451,22 +474,35 @@ function resultBreakdown(){
   },{base:0,streak:0,clutch:0});
 }
 
-function renderResultDetails({perfect,newBest,newAchievements,correctCount,newFinishes=[]}){
+function formatAddedWord(shortWord,longWord,xs){
+  const added=new Set(Array.isArray(xs)?xs:(insIdxs(shortWord,longWord)||[]));
+  return [...longWord].map((ch,i)=>added.has(i)?`<mark>${escapeHtml(ch)}</mark>`:escapeHtml(ch)).join('');
+}
+
+function renderResultDetails({perfect,newBest,newAchievements,correctCount,newFinishes=[],metricsBefore=null}){
   const solved=res.filter(r=>r.correct);
   const fastest=solved.length?Math.min(...solved.map(r=>r.ms)):0;
   const highlight=bestDiscovery();
   const breakdown=resultBreakdown();
-  const headline=mode==='tutorial'?'You’ve got it.':res.length===5?(correctCount===5?'Five for five.':'Quick Daily complete.'):perfect?'Perfect ten.':newBest?'A new personal best.':correctCount>=7?'You found your flow.':correctCount>0?'A few words wiser.':'Next run, fresh start.';
+  const headline=mode==='tutorial'?'You’ve got it.':mode==='rush'?(correctCount>=10?'Unstoppable rush.':correctCount>0?'Clock beaten.':'Time’s up.'):perfect?'Perfect ten.':newBest?'A new personal best.':correctCount>=7?'You found your flow.':correctCount>0?'A few words wiser.':'Next run, fresh start.';
   set('resultTitle',headline);
-  const award=$('maward');
-  award.textContent=perfect&&newBest?'New personal best':perfect&&mode==='daily'?'Daily complete':'';
-  award.classList.toggle('hidden',!award.textContent);
   const detail=$('resultDetails');
-  detail.innerHTML='<div class="resultNumbers"><div><b>'+correctCount+'/'+res.length+'</b><small>Solved</small></div><div><b>'+runBestStreak+'</b><small>Best streak</small></div><div><b>'+(mode==='chill'?'No timer':solved.length?(fastest/1000).toFixed(1)+'s':'—')+'</b><small>'+(mode==='chill'?'Your pace':'Fastest solve')+'</small></div></div>';
+  const solvedLabel=mode==='rush'?String(correctCount):correctCount+'/'+res.length;
+  detail.innerHTML='<div class="resultNumbers"><div><b>'+solvedLabel+'</b><small>Solved</small></div><div><b>'+runBestStreak+'</b><small>Best streak</small></div><div><b>'+(mode==='chill'?'No timer':solved.length?(fastest/1000).toFixed(1)+'s':'—')+'</b><small>'+(mode==='chill'?'Your pace':'Fastest solve')+'</small></div></div>';
   if(highlight){
-    detail.innerHTML+='<div class="resultHighlight"><p>STANDOUT SOLVE</p><strong>'+escapeHtml(highlight.short)+'<span>→</span>'+escapeHtml(highlight.long)+'</strong><small>+'+highlight.points+' points'+(mode==='chill'?'':' · '+(highlight.ms/1000).toFixed(1)+' seconds')+'</small></div>';
+    detail.innerHTML+='<div class="resultHighlight"><p>STANDOUT SOLVE</p><strong>'+escapeHtml(highlight.short)+'<span>→</span>'+formatAddedWord(highlight.short,highlight.long,highlight.xs)+'</strong><small>+'+highlight.points+' points'+(mode==='chill'?'':' · '+(highlight.ms/1000).toFixed(1)+' seconds')+'</small></div>';
   }
   detail.innerHTML+='<div class="resultBreakdown">Word points '+breakdown.base.toLocaleString()+' &nbsp;·&nbsp; Streak bonus '+breakdown.streak.toLocaleString()+(breakdown.clutch?' &nbsp;·&nbsp; Just-in-time bonus '+breakdown.clutch.toLocaleString():'')+'</div>';
+  if(res.length && mode!=='tutorial'){
+    const recap=document.createElement('details');recap.className='wordRecap';
+    recap.innerHTML='<summary>Review all '+res.length+' '+(res.length===1?'word':'words')+'</summary><ol class="recapList">'+res.map(r=>{
+      const status=r.correct?(r.hinted?'Hint':'Solved'):'Revealed';
+      const cls=r.correct?(r.hinted?'hinted':'good'):'bad';
+      const timeText=mode==='chill'?'':(r.ms/1000).toFixed(1)+'s';
+      return `<li class="recapRow ${cls}"><span class="recapPair">${escapeHtml(r.short)} <i>→</i> <b>${formatAddedWord(r.short,r.long,r.xs)}</b></span><small>${timeText?timeText+' · ':''}${status}</small></li>`;
+    }).join('')+'</ol>';
+    detail.appendChild(recap);
+  }
   if(newFinishes.length){
     const rewards=document.createElement('button');rewards.className='unlockedSummary ghost';
     const swatches=document.createElement('span');swatches.className='unlockSwatches';swatches.setAttribute('aria-hidden','true');
@@ -477,7 +513,7 @@ function renderResultDetails({perfect,newBest,newAchievements,correctCount,newFi
     const label=document.createElement('span');label.textContent=newFinishes.length+' new '+(newFinishes.length===1?'finish':'finishes')+' · View collection ↗';
     rewards.append(swatches,label);rewards.onclick=()=>openCollection(newFinishes[0].id,true);detail.appendChild(rewards);
   }else if(newAchievements.length){const note=document.createElement('div');note.className='resultUnlock';note.textContent='Achievement unlocked: '+newAchievements[0].name;detail.appendChild(note);}
-  renderNextFinish(detail);
+  renderNextFinish(detail,metricsBefore);
   renderFinishes();
 }
 
@@ -485,16 +521,25 @@ let revealQueue=[];
 let revealIndex=0;
 let pendingPerfectCelebration=false;
 
-function renderNextFinish(parent){
+function renderNextFinish(parent,metricsBefore=null){
   if(mode==='tutorial') return;
   const earned=earnedFinishes();
-  const target=AddOneFinishes.nearest(AddOneFinishes.metrics(getStats(),getAchievements(),getHistory()),earned);
+  const metricsNow=AddOneFinishes.metrics(getStats(),getAchievements(),getHistory());
+  const target=AddOneFinishes.nearest(metricsNow,earned);
   const block=document.createElement('div');block.className='nextFinish';
   if(!target){block.classList.add('collectionComplete');block.textContent='Collection complete. Every finish earned.';parent.appendChild(block);return;}
+  const beforeProg=metricsBefore?AddOneFinishes.progress(target.finish,metricsBefore):null;
+  const startPct=beforeProg?Math.round(beforeProg.value/beforeProg.target*100):Math.round(target.ratio*100);
+  const endPct=Math.round(target.ratio*100);
+  const delta=beforeProg?Math.max(0,target.value-beforeProg.value):0;
   block.dataset.finish=target.finish.id;
-  block.innerHTML='<span class="sampleTile finishSurface" aria-hidden="true">A</span><div class="nextFinishCopy"><div class="eyebrow">NEXT FINISH</div><b>'+target.finish.name+'</b><span>'+target.value.toLocaleString()+' / '+target.target.toLocaleString()+' '+target.unit+'</span><div class="finishProgress" role="progressbar" aria-label="'+target.finish.name+' unlock progress" aria-valuemin="0" aria-valuemax="'+target.target+'" aria-valuenow="'+target.value+'"><span style="width:'+Math.round(target.ratio*100)+'%"></span></div><small>'+escapeHtml(target.remainingText)+'</small></div><button class="ghost" aria-label="Preview '+target.finish.name+'">Preview ↗</button>';
+  block.innerHTML='<span class="sampleTile finishSurface" aria-hidden="true">A</span><div class="nextFinishCopy"><div class="eyebrow">NEXT FINISH'+(delta?' · +'+delta+' THIS RUN':'')+'</div><b>'+target.finish.name+'</b><span>'+target.value.toLocaleString()+' / '+target.target.toLocaleString()+' '+target.unit+'</span><div class="finishProgress" role="progressbar" aria-label="'+target.finish.name+' unlock progress" aria-valuemin="0" aria-valuemax="'+target.target+'" aria-valuenow="'+target.value+'"><span style="width:'+startPct+'%"></span></div><small>'+escapeHtml(target.remainingText)+'</small></div><button class="ghost" aria-label="Preview '+target.finish.name+'">Preview ↗</button>';
   block.querySelector('button').onclick=()=>openCollection(target.finish.id,true);
   parent.appendChild(block);
+  if(endPct>startPct && !prefersReducedMotion()){
+    const bar=block.querySelector('.finishProgress>span');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(bar)bar.style.width=endPct+'%';}));
+  }
 }
 
 function ensureUnlockModal(){
@@ -546,37 +591,53 @@ function finishUnlockReveals(){
   presentResults('#close');
 }
 
-function presentResults(focus='#again'){
+function presentResults(focus='.heroAction'){
   showDialog($('modal'),focus);
+  if(typeof animateNumber==='function'&&typeof total==='number'&&$('mscore')) animateNumber($('mscore'),0,total,360,n=>n.toLocaleString());
   if(!pendingPerfectCelebration)return;
   pendingPerfectCelebration=false;
   $('modal').classList.add('perfectResult');
   sfx('complete');
-  perfectEffects.start({chill:mode==='chill'});
+  const equippedFinish=(typeof document!=='undefined'&&document.body?.dataset?.finish)||'ivory';
+  perfectEffects.start({chill:mode==='chill',finish:equippedFinish});
   [...$('mgrid').children].forEach((stamp,i)=>motion.animate(stamp,[{opacity:.35,transform:'scale(.8)'},{opacity:1,transform:'scale(1.12)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:260,delay:i*45,easing:'ease-out'},'perfect'));
 }
 
 function saveResultCard(){
+  const finishId=document.body.dataset.finish||'ivory';
+  const finishMeta=AddOneFinishes.catalog.find(f=>f.id===finishId)||AddOneFinishes.catalog[0];
+  const palette=AddOneCelebration.paletteFor(finishId);
   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
   const ctx=canvas.getContext('2d');
   const rect=(x,y,w,h,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();};
   const text=(str,x,y,size,colour='#f5f0e5',font='Segoe UI',align='left')=>{ctx.fillStyle=colour;ctx.font=size+'px '+font;ctx.textAlign=align;ctx.fillText(str,x,y);};
   rect(0,0,1080,1350,0,'#141d20');
+  const accentGrad=ctx.createLinearGradient(0,0,1080,0);
+  accentGrad.addColorStop(0,palette[0]);accentGrad.addColorStop(.5,palette[1]);accentGrad.addColorStop(1,palette[2]);
+  rect(0,0,1080,14,0,accentGrad);
   rect(72,72,60,70,12,'#f6b48b');text('+',102,123,50,'#34291f','Segoe UI','center');
   text('add one.',153,127,51,'#f5f0e5','Georgia');
-  text(modeLabel().toUpperCase(),72,225,23,'#a4dbc0');
+  // Equipped finish badge in top right
+  rect(738,82,270,52,26,'#233236');
+  rect(754,94,24,28,5,palette[0]);
+  text(finishMeta.name.toUpperCase()+' TILES',792,115,17,palette[0]);
+  text(modeLabel().toUpperCase(),72,225,23,palette[0]);
   text($('resultTitle').textContent,72,315,49,'#f5f0e5','Georgia');
   text(total.toLocaleString(),72,485,135,'#f5f0e5','Georgia');
   text('POINTS / '+prettyDiffLabel(currentDiff).toUpperCase(),77,535,22,'#b2beb9');
-  const outcomes=res.slice(-20);const cols=Math.min(10,outcomes.length);const gap=10;const tile=(936-(cols-1)*gap)/cols;
-  outcomes.forEach((r,i)=>rect(72+(i%cols)*(tile+gap),590+Math.floor(i/cols)*30,tile,16,5,r.correct?'#a4dbc0':'#58635f'));
+  const outcomes=res.slice(-20);const cols=Math.min(10,outcomes.length);const gap=12;const tile=(936-(cols-1)*gap)/cols;
+  outcomes.forEach((r,i)=>{
+    const x=72+(i%cols)*(tile+gap),y=586+Math.floor(i/cols)*44;
+    const fill=r.correct?(r.hinted?'#f1cb8c':palette[i%2]):'#3a474a';
+    rect(x,y+4,tile,28,6,'#0d1416');
+    rect(x,y,tile,28,6,fill);
+  });
   const solved=res.filter(r=>r.correct);const fastest=solved.length?(Math.min(...solved.map(r=>r.ms))/1000).toFixed(1)+'s':'—';
-  [['SOLVED',solved.length+'/'+res.length],['BEST STREAK',String(runBestStreak)],[mode==='chill'?'YOUR PACE':'FASTEST',mode==='chill'?'Untimed':fastest]].forEach(([label,value],i)=>{const x=72+i*320;text(value,x,758,53);text(label,x,806,19,'#b2beb9');});
-  const best=bestDiscovery();
-  rect(72,870,936,240,20,'#233236');
-  text('YOUR NEXT WORD IS WAITING',540,927,21,'#b2beb9','Segoe UI','center');
-  text('Can you find the connection?',540,1015,42,'#f6b48b','Georgia','center');
-  text('No answers shared. Just the challenge.',540,1062,23,'#b2beb9','Segoe UI','center');
+  [['SOLVED',mode==='rush'?String(solved.length):solved.length+'/'+res.length],['BEST STREAK',String(runBestStreak)],[mode==='chill'?'YOUR PACE':'FASTEST',mode==='chill'?'Untimed':fastest]].forEach(([label,value],i)=>{const x=72+i*320;text(value,x,764,53);text(label,x,812,19,'#b2beb9');});
+  rect(72,876,936,236,20,'#233236');
+  text('YOUR NEXT WORD IS WAITING',540,933,21,'#b2beb9','Segoe UI','center');
+  text('Can you find the connection?',540,1019,42,palette[0],'Georgia','center');
+  text('No answers shared. Just the challenge.',540,1066,23,'#b2beb9','Segoe UI','center');
   text('rfsuk.github.io/AddOneGame',540,1226,26,'#b2beb9','Segoe UI','center');
   try{
     const url=canvas.toDataURL('image/png');
@@ -631,7 +692,7 @@ function toggleTheme(){
   setTheme(current === 'light' ? 'dark' : 'light');
 }
 
-let soundOn = store.get(LSK_SOUND) === '1';
+let soundOn = store.get(LSK_SOUND) !== '0';
 let audioCtx=null,soundEngine=null;
 function applySoundUI(){
   const label=soundOn?'Sound on':'Sound off';
@@ -645,15 +706,26 @@ function ensureAudio(){
   if(!soundOn)return null;
   try{
     const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;
-    if(!audioCtx){audioCtx=new Audio();soundEngine=AddOneSound.createEngine(audioCtx);}
+    if(!audioCtx){audioCtx=new Audio();soundEngine=AddOneSound.createEngine(audioCtx,{volume:1});}
     if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
-    soundEngine?.setVolume(.68);
+    soundEngine?.setVolume(1);
     return soundEngine;
   }catch{return null;}
 }
+function unlockAudio(){
+  if(!soundOn)return;
+  ensureAudio();
+}
 function sfx(kind,options={}){
   if(!soundOn||document.hidden)return;
-  ensureAudio()?.play(kind,{soft:mode==='chill',...options});
+  const engine=ensureAudio();
+  if(!engine)return;
+  const playOpts={soft:mode==='chill',...options};
+  if(audioCtx?.state==='suspended'){
+    audioCtx.resume().then(()=>{if(soundOn&&!document.hidden)engine.play(kind,playOpts);}).catch(()=>{});
+    return;
+  }
+  engine.play(kind,playOpts);
 }
 function haptic(pattern){
   if(!soundOn||prefersReducedMotion()||!navigator.vibrate)return;
@@ -787,12 +859,6 @@ function pick(list,n){
 function updateHintButton(){
   const btn = $('hintBtn');
   if(!btn) return;
-
-  if(mode==='weekend'){
-    btn.textContent=usedHintThisPuzzle?'Position shown':'Show a position';
-    btn.disabled=!inRun||nexting||usedHintThisPuzzle;
-    return;
-  }
 
   btn.textContent = mode==='chill'?'Hint':usedHintThisPuzzle ? `Hint (${hintsLeft})` : 'Hint';
   btn.disabled = !inRun || nexting || (usedHintThisPuzzle && hintsLeft <= 0);
@@ -1056,7 +1122,7 @@ function unlockAchievements(context){
   const current=getAchievements();
   const st=getStats();
   const checks={
-    first_finish:(st.runsPlayed||0)+(st.dailiesPlayed||0)+(st.suddenPlayed||0)+(st.chillPlayed||0)>0,
+    first_finish:(st.runsPlayed||0)+(st.dailiesPlayed||0)+(st.suddenPlayed||0)+(st.chillPlayed||0)+(st.rushPlayed||0)>0,
     perfect_ten:context.perfect,
     streak_five:(context.bestStreak||0)>=5 || (st.longestSolveStreak||0)>=5,
     daily_three:(st.dailyStreak||0)>=3,
@@ -1176,10 +1242,11 @@ function setDifficulty(diff){
 
 function modeInfo(which){
   if(which==='chill') return {title:'Chill',button:'Play Chill →',text:'Ten puzzles. No timer. Unlimited hints. Earn tile finishes at your own pace.'};
+  if(which==='rush') return {title:'60s Rush',button:'Start the rush →',text:'Sixty seconds on the clock. Every clean solve adds 4 seconds. Chain as many as you can.'};
   if(which==='daily') return {
     title:'Daily',
     button:'Play today’s puzzle →',
-    text:'Start with five. Finish there or continue to ten. 60 seconds per puzzle. The same set for everyone on your difficulty.'
+    text:'Ten puzzles, 60 seconds each. The exact same set for everyone on your difficulty.'
   };
   if(which==='sudden') return {
     title:'Sudden Death',
@@ -1223,6 +1290,9 @@ function updateDailyUI(){
 
   if(!status) return;
   status.classList.remove('hidden','ready','done');
+  document.querySelectorAll('#diffButtons [data-diff]').forEach(btn=>{
+    btn.classList.toggle('diff-done', selectedMode==='daily' && isDailyDone(btn.dataset.diff));
+  });
 
   if(selectedMode!=='daily'){
     status.classList.add('hidden');
@@ -1252,8 +1322,10 @@ let run=[], idx=0, total=0, res=[], timer=null, t0=0;
 let inRun=false, nexting=false, size=10;
 let mode='run';
 let currentDiff='mix';
-let runDate='',selectedChallenge=null,checkpointPassed=false;
+let runDate='',selectedChallenge=null;
 let runStartMs=0;
+let rushBonusMs=0;
+let manualPaused=false;
 let pausedAt=0;
 let pausedTotalMs=0;
 let runPausedTotalMs=0;
@@ -1274,16 +1346,22 @@ let hintStage=0;
 
 let aw=0, sChars=[], lChars=[];
 
-  function isUntimed(){return mode==='chill'||mode==='tutorial'||mode==='weekend';}
-  function roundLimit(){ return isUntimed()?Infinity:mode==='sudden' ? ROUND_SUDDEN : ROUND_RUN; }
+  function isUntimed(){return mode==='chill'||mode==='tutorial';}
+  function roundLimit(){ return isUntimed()?Infinity:mode==='sudden' ? ROUND_SUDDEN : mode==='rush' ? (ROUND_RUSH + rushBonusMs) : ROUND_RUN; }
   function elapsedPuzzleMs(){
     const now=pausedAt||Date.now();
     return Math.max(0,now-t0-pausedTotalMs);
   }
-  function leftMs(){ return Math.max(0, roundLimit() - elapsedPuzzleMs()); }
+  function leftMs(){
+    if(mode==='rush'){
+      const now=pausedAt||Date.now();
+      return Math.max(0, (ROUND_RUSH + rushBonusMs) - Math.max(0, now - runStartMs - runPausedTotalMs));
+    }
+    return Math.max(0, roundLimit() - elapsedPuzzleMs());
+  }
   function startingHints(diff, runMode){
     if(runMode==='chill') return Infinity;
-    if(runMode==='sudden') return 1;
+    if(runMode==='sudden'||runMode==='rush') return 1;
     if(diff==='easy') return 4;
     if(diff==='hard') return 2;
     return 3;
@@ -1302,9 +1380,11 @@ let aw=0, sChars=[], lChars=[];
     }
   }
 
-  function statsHeader(){
-    set('total', String(total));
+  function statsHeader(animateTotal=false, prevTotal=total){
+    if(animateTotal) animateNumber($('total'), prevTotal, total, 260, n=>String(n));
+    else set('total', String(total));
     if(mode==='sudden') set('num', `SD ${Math.max(0,idx)}`);
+    else if(mode==='rush') set('num', `RUSH ${res.filter(r=>r.correct).length}`);
     else set('num', `${inRun?Math.min(idx+1,size):0}/${size}`);
     updateStreakMarker();
   }
@@ -1338,21 +1418,38 @@ function tick(){
   function stop(){ if(timer) clearInterval(timer); timer=null; }
 
   function pauseForInterruption(){
-    if(!inRun || nexting || pausedAt) return;
+    if(!inRun || (nexting && mode!=='rush') || pausedAt) return;
     pausedAt=Date.now();
     stop();
   }
 
-  function resumeFromInterruption(){
-    if(!inRun || nexting || !pausedAt) return;
+  function resumeFromInterruption(silent=false){
+    if(!inRun || !pausedAt) return;
     const pauseLength=Date.now()-pausedAt;
     pausedTotalMs+=pauseLength;
     runPausedTotalMs+=pauseLength;
     pausedAt=0;
-    if(isUntimed()) return;
+    if(isUntimed() || (nexting && mode!=='rush')) return;
     tick();
     timer=setInterval(tick,50);
-    fb('Resumed — the timer was paused while you were away.','good');
+    if(!silent) fb('Resumed — the timer was paused while you were away.','good');
+  }
+
+  function openPause(){
+    if(!inRun || isUntimed() || (nexting && mode!=='rush') || manualPaused) return;
+    manualPaused=true;
+    pauseForInterruption();
+    document.body.classList.add('game-paused');
+    showDialog($('pauseModal'),'#resumeGame');
+  }
+
+  function closePause(){
+    if(!manualPaused) return;
+    manualPaused=false;
+    document.body.classList.remove('game-paused');
+    hideDialog($('pauseModal'));
+    resumeFromInterruption(true);
+    fb('Resumed.','good');
   }
 
   let lastStampedPuzzle=-1;
@@ -1361,8 +1458,9 @@ function tick(){
     if(!res.length) lastStampedPuzzle=-1;
     const latest=res.length-1;
     const stamp=latest>=0 && latest!==lastStampedPuzzle;
-    const start=mode==='sudden'?Math.max(0,res.length-9):0;
-    const end=mode==='sudden'?(res.at(-1)?.correct===false?res.length:res.length+1):size;
+    const rolling=mode==='sudden'||mode==='rush';
+    const start=rolling?Math.max(0,res.length-9):0;
+    const end=rolling?(mode==='sudden'&&res.at(-1)?.correct===false?res.length:res.length+1):size;
     for(let i=start;i<end;i++){
       const result=res[i];const d=document.createElement('div');d.className='pip';
       if(result){
@@ -1383,7 +1481,7 @@ function tick(){
         const d=document.createElement('div');
         d.dataset.index=i;
         d.onclick=()=>{
-          if(!inRun||nexting||mode==='weekend') return;
+          if(!inRun||nexting) return;
           if(wordOneLocked && (word===0 || !run[idx].xs.includes(Number(d.dataset.index)))) return;
           aw=word;
           const target=(word===0)?sChars:lChars;
@@ -1551,7 +1649,7 @@ function tick(){
   function slide(){const pz=run[idx];if(pz)transferLetters(pz);}
 
 function celebrateWordTwo(){
-  const row=$('t2');row.classList.add('word-resolved');
+  const row=$('t2');row.classList.add('word-resolved','word-fuse');
   [...row.children].forEach((tile,i)=>{
     tile.classList.remove('solve-pop','solve-plus','bounce','glow','ping');
     const added=tile.classList.contains('plus');
@@ -1559,7 +1657,7 @@ function celebrateWordTwo(){
     tile.classList.add(added?'insert-land':'word-settle');
   });
   rewardAfter(()=>{
-    row.classList.remove('word-resolved');
+    row.classList.remove('word-resolved','word-fuse');
     [...row.children].forEach(t=>{t.classList.remove('insert-land','word-settle');t.style.animationDelay='';});
   },460);
 }
@@ -1567,7 +1665,10 @@ function celebrateWordTwo(){
 function animateRevelation(pz,{timedOut=false,replay=false}={}){
   clearRewards();
   $('game').dataset.stage='reveal';
+  const prevShort=sChars.join('');
   const remembered=lChars.slice();
+  const missingAdded=pz.xs.filter(i=>remembered[i]!==pz.l[i]);
+  const soClose=!replay && prevShort===pz.s && missingAdded.length===1;
   sChars=pz.s.split('');
   lChars=Array(pz.ll).fill('');
   if(!replay) pz.xs.forEach(i=>{if(remembered[i]===pz.l[i]) lChars[i]=remembered[i];});
@@ -1575,8 +1676,8 @@ function animateRevelation(pz,{timedOut=false,replay=false}={}){
   tiles($('t2'),pz.ll,lChars,pz.xs,1);
   $('row1').classList.add('reveal-source');
   const panel=$('revelation');panel.classList.remove('hidden');
-  set('revelationText','Start with '+pz.s+'. Keep its letters in order.');
-  fb(replay?'Watch how the letters fit.':timedOut?'Time’s up. Here’s the connection.':'Here’s the connection.');
+  set('revelationText',soClose?'So close — you had '+pz.s+'. Just one letter away.':'Start with '+pz.s+'. Keep its letters in order.');
+  fb(replay?'Watch how the letters fit.':timedOut?'Time’s up. Here’s the connection.':soClose?'So close — just the '+pz.l[missingAdded[0]]+'.':'Here’s the connection.');
   sfx('reveal');
   rewardAfter(()=>{
     carryWordOne(pz);slide();
@@ -1598,17 +1699,26 @@ function clearRewards(){
   soundEngine?.stop({group:'reward',fade:.012});
   soundEngine?.stop({group:'interaction',fade:.012});
   $('solveGain').classList.add('hidden');
+  $('solveBadge')?.classList.add('hidden');
   rewardTimers.forEach(clearTimeout); rewardTimers=[];
   document.querySelectorAll('.transfer-source').forEach(el=>el.classList.remove('transfer-source'));
   $('game').classList.remove('reward','milestone-solve');
   $('revelation')?.classList.add('hidden');
   $('row1').classList.remove('reveal-source');
   document.querySelectorAll('#t2 .tile').forEach(t=>t.classList.remove('reveal-added'));
-  $('t2').classList.remove('word-resolved');
+  $('t2').classList.remove('word-resolved','word-fuse');
   document.querySelectorAll('#t1 .tile,#t2 .tile').forEach(t=>{t.classList.remove('insert-land','word-settle','pop','ping','solve-pop','solve-plus','bounce','glow','lock-shimmer');t.style.animationDelay='';});
 }
 function rewardAfter(fn,ms){rewardTimers.push(setTimeout(fn,ms));}
-function celebrate(got,streakMult=1,clutch=false,autoCompleted=false,fast=false){
+function showSolveBadge(text,tone='accent'){
+  const el=$('solveBadge');
+  if(!el||!text) return;
+  el.textContent=text;
+  el.dataset.tone=tone;
+  el.classList.remove('hidden');
+  motion.animate(el,[{opacity:0,transform:'translateY(6px) scale(.9)'},{opacity:1,transform:'translateY(0) scale(1)',offset:.25},{opacity:1,transform:'translateY(0) scale(1)',offset:.82},{opacity:0,transform:'translateY(-3px) scale(.97)'}],{duration:1100,easing:'ease-out'},'badge',()=>el.classList.add('hidden'));
+}
+function celebrate(got,streakMult=1,clutch=false,autoCompleted=false,fast=false,ms=0,timeBonus=false){
   const milestone=streak===3||streak===5||streak===10||(streak>10&&streak%10===0);
   canAdvanceAt=0;
   if(!autoCompleted&&!wordOneLocked)slide();
@@ -1621,13 +1731,19 @@ function celebrate(got,streakMult=1,clutch=false,autoCompleted=false,fast=false)
   rewardAfter(()=>haptic(milestone?[12,30,16]:10),wait+MOTION.stamp);
   rewardAfter(()=>scorePop('+'+got),wait+MOTION.score);
   rewardAfter(()=>{updateStreakMarker(true);if(milestone)replayClass($('streakMeter'),streak>=5?'streak-flourish':'streak-rise',800);},wait+MOTION.stamp);
+  const badge=autoCompleted?{text:'JUMPED AHEAD!',tone:'accent'}:clutch?{text:'CLUTCH +150',tone:'warm'}:timeBonus?{text:'+4s BONUS',tone:'good'}:(!isUntimed()&&!usedHintThisPuzzle&&ms>0&&ms<5000)?{text:'FLASH · '+(ms/1000).toFixed(1)+'s',tone:'good'}:milestone?{text:'STREAK ×'+streak,tone:'accent'}:null;
+  if(badge) rewardAfter(()=>showSolveBadge(badge.text,badge.tone),wait+80);
   const cue=usedHintThisPuzzle?'hinted':streak===3?'streak3':streak>=5&&milestone?'streak5':'solve';
-  sfx(cue,{delay:wait/1000});
-  const detail=clutch?'Just in time.':fast?'Quick solve.':streak>=3?'You’re finding your flow.':'Solved.';
+  sfx(cue,{delay:wait/1000,streak});
+  if(timeBonus){
+    sfx('timeBonus',{delay:(wait+120)/1000});
+    replayClass($('time'),'time-bonus',600);
+  }
+  const detail=autoCompleted?'Word 2 first — sharp!':clutch?'Just in time.':timeBonus?'+4 seconds on the clock.':fast?'Quick solve.':streak>=3?'You’re finding your flow.':'Solved.';
   fb(detail,'good');
 }
 
-  const pts=ms=>isUntimed()?BASE:Math.round(BASE*Math.max(0,1-Math.min(roundLimit(),ms)/roundLimit()));
+  const pts=ms=>isUntimed()?BASE:mode==='rush'?Math.round(BASE*Math.max(.25,1-Math.min(30000,ms)/30000)):Math.round(BASE*Math.max(0,1-Math.min(roundLimit(),ms)/roundLimit()));
 
   function reveal(pz){
     sChars=pz.s.split('');
@@ -1686,15 +1802,14 @@ set('puzzleMeta', 'Add '+pz.adds+' '+(pz.adds===1?'letter':'letters'));
     $('t2').innerHTML='';
     fitTiles(pz);
     tiles($('t1'),pz.sl,sChars,null,0);
-    if(mode==='weekend') prepareWeekendLink(pz);
-    else tiles($('t2'),pz.ll,lChars,pz.xs||pz.x,1);
+    tiles($('t2'),pz.ll,lChars,pz.xs||pz.x,1);
     clearTileEffects();
 
     const gc=$('game');
     gc.classList.remove('puzzle-out','puzzle-in','flash');
     requestAnimationFrame(()=>gc.classList.add('puzzle-in'));
     setTimeout(()=>gc.classList.remove('puzzle-in'),340);
-    fb(mode==='weekend' ? '' : mode==='sudden' ? `Sudden Death — Puzzle ${idx+1}` : mode==='chill'?`Puzzle ${idx+1}/${size} · Take your time.`:`Puzzle ${idx+1}/${size} — go!`);
+    fb(mode==='sudden' ? `Sudden Death — Puzzle ${idx+1}` : mode==='rush' ? `60s Rush — Puzzle ${idx+1}` : mode==='chill'?`Puzzle ${idx+1}/${size} · Take your time.`:`Puzzle ${idx+1}/${size} — go!`);
 
     statsHeader();
     renderProg();
@@ -1711,16 +1826,6 @@ set('puzzleMeta', 'Add '+pz.adds+' '+(pz.adds===1?'letter':'letters'));
 function useHint(){
   const pz = run[idx];
   if(!inRun || nexting || !pz) return;
-  if(mode==='weekend'){
-    if(usedHintThisPuzzle) return;
-    usedHintThisPuzzle=true;
-    weekendProgress.hinted=true;
-    saveWeekendProgress();
-    showWeekendHint(pz);
-    updateHintButton();
-    sfx('hint');
-    return;
-  }
   if(usedHintThisPuzzle && hintsLeft <= 0) return;
 
   const firstHint=!usedHintThisPuzzle;
@@ -1873,7 +1978,7 @@ else{
   }
 
 function ensureSuddenBuffer(){
-  if(mode!=='sudden') return;
+  if(mode!=='sudden' && mode!=='rush') return;
   if(idx < run.length-12) return;
 
   const pool = diffPool(currentDiff);
@@ -1888,26 +1993,11 @@ function ensureSuddenBuffer(){
   run = run.concat(more);
 }
 
-  function dailyCheckpoint(){
-    let dialog=$('checkpointModal');
-    if(!dialog){
-      dialog=document.createElement('div');dialog.id='checkpointModal';dialog.className='modal hidden';
-      dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-hidden','true');dialog.setAttribute('aria-labelledby','checkpointTitle');
-      dialog.innerHTML='<div class="sheet checkpointSheet" tabindex="-1"><div class="eyebrow">FIVE DOWN</div><h2 id="checkpointTitle">A good place to pause.</h2><p id="checkpointSummary"></p><p>Finish with a Quick Daily result, or keep going for the full ten. Either choice counts towards today’s streak.</p><div class="actions"><button id="finishQuick" class="primary">Finish & share five</button><button id="continueDaily" class="ghost">Continue for five more →</button></div></div>';
-      document.body.appendChild(dialog);
-      $('finishQuick').onclick=()=>{hideDialog(dialog);size=5;endRun();};
-      $('continueDaily').onclick=()=>{hideDialog(dialog);checkpointPassed=true;nextWord(true);};
-    }
-    set('checkpointSummary',res.filter(r=>r.correct).length+'/5 solved · '+total.toLocaleString()+' points.');
-    dialog.querySelector('p+p').textContent=mode==='archive'?'Finish with a Quick result, or continue to ten. Archive play is separate from today’s streak.':'Finish with a Quick Daily result, or keep going for the full ten. Either choice counts towards today’s streak.';
-    showDialog(dialog,'#finishQuick');
-  }
-
   function nextWord(queueIfWaiting=false){
     if(!inRun || puzzleTransitioning) return;
-    if(mode==='sudden' && runFailed) return endRun();
+    if((mode==='sudden'||mode==='rush') && runFailed) return endRun();
     if(Date.now()<canAdvanceAt){
-      if(queueIfWaiting && nexting && mode!=='sudden'){
+      if(queueIfWaiting && nexting && mode!=='sudden' && mode!=='rush'){
         advanceQueued=true;
         setNextState(true, false, 'Queued');
         setEnterAction('WAIT');
@@ -1916,9 +2006,8 @@ function ensureSuddenBuffer(){
     }
     advanceQueued=false;
     const n=idx+1;
-    if((mode==='daily'||mode==='archive') && n===5 && !checkpointPassed && size>5) return dailyCheckpoint();
-    if(mode==='sudden') ensureSuddenBuffer();
-    if(mode!=='sudden' && n>=size) return endRun();
+    if(mode==='sudden'||mode==='rush') ensureSuddenBuffer();
+    if(mode!=='sudden' && mode!=='rush' && n>=size) return endRun();
     puzzleTransitioning=true;
     const game=$('game');
     game.classList.remove('puzzle-in');
@@ -1934,16 +2023,12 @@ function ensureSuddenBuffer(){
     const pz=run[idx];
     if(!pz||nexting) return;
 
-    stop();
+    if(mode!=='rush' || timedOut) stop();
     const ms=elapsedPuzzleMs();
 
     const complete=!sChars.some(c=>!c)&&!lChars.some(c=>!c);
     const correct=!timedOut&&!giveUp&&!failed&&complete&&sChars.join('')===pz.s&&lChars.join('')===pz.l;
 
-if(mode==='weekend'){
-  $('weekendAnswerForm').classList.add('hidden');
-  $('row2').classList.remove('hidden');
-}
 if(correct) reveal(pz);
 $('row1').classList.remove('row-locked');
 $('row2').classList.remove('row-locked');
@@ -1952,11 +2037,12 @@ let got = 0;
 let mult = 1;
 let clutch = false;
 let fast = false;
+let timeBonus = false;
 
 if(correct){
   const timeLeft = leftMs();
   clutch = !isUntimed() && timeLeft < 5000;
-  fast = !isUntimed() && timeLeft > roundLimit() * .72;
+  fast = !isUntimed() && (mode==='rush' ? ms < 5000 : timeLeft > roundLimit() * .72);
 
   if(usedHintThisPuzzle){
     streak = 0;
@@ -1967,6 +2053,11 @@ if(correct){
     runBestStreak=Math.max(runBestStreak,streak);
     mult = 1 + (streak * 0.1);
     got = Math.round(pts(ms) * mult);
+    if(mode==='rush'){
+      rushBonusMs += RUSH_BONUS_MS;
+      timeBonus = true;
+      tick();
+    }
   }
 
   if(clutch) got += 150;
@@ -1975,17 +2066,12 @@ else{
   streak = 0;
 }
 
+const prevTotal = total;
 total += got;
 recordPuzzlePerformance(pz,{correct,ms,giveUp,timedOut});
 
-res.push({correct,points:got,ms,short:pz.s,long:pz.l,adds:pz.adds,hinted:usedHintThisPuzzle,mult,clutch});
-if(mode==='weekend'){
-  weekendProgress.draft='';
-  weekendProgress.hinted=false;
-  if(res.length===size) weekendProgress.completedAt=new Date().toISOString();
-  saveWeekendProgress();
-}
-statsHeader();
+res.push({correct,points:got,ms,short:pz.s,long:pz.l,xs:pz.xs?pz.xs.slice():[],adds:pz.adds,hinted:usedHintThisPuzzle,mult,clutch});
+statsHeader(got > 0, prevTotal);
 renderProg();
 
 nexting=true;
@@ -1996,22 +2082,25 @@ updatePlayTip();
 requestAnimationFrame(highlight);
 
 if(correct){
-  celebrate(got, mult, clutch, autoCompleted, fast);
-      if(mode==='sudden'){
-        rewardAfter(()=>{ if(inRun) nextWord(); }, 800);
+  celebrate(got, mult, clutch, autoCompleted, fast, ms, timeBonus);
+      if(mode==='sudden' || mode==='rush'){
+        rewardAfter(()=>{ if(inRun) nextWord(); }, mode==='rush' ? 520 : 800);
         return;
       }
       setNextState(true, true, idx+1>=size?'See your results':'Next →');
     }else{
-      if(mode==='sudden') runFailed=true;
+      if(mode==='sudden' || (mode==='rush' && timedOut)) runFailed=true;
       animateRevelation(pz,{timedOut});
-      setNextState(true,true,mode==='sudden'||idx+1>=size?'See your results':'Next →');
+      setNextState(true,true,runFailed||idx+1>=size?'See your results':'Next →');
     }
   }
 
 function endRun(){
   finishedDuration=runDurationMs();
   clearRewards();
+  manualPaused=false;
+  document.body.classList.remove('game-paused');
+  hideDialog($('pauseModal'));
   inRun=false;
   nexting=false;
   advanceQueued=false;
@@ -2020,17 +2109,13 @@ function endRun(){
   setEnterAction('ENTER');
   set('time','—');
 
-  updateHintButton(); // 👈 ADD THIS LINE
-
-  if(mode==='weekend'){
-    showHome();
-    return showWeekendResult(weekendChain,weekendProgress);
-  }
+  updateHintButton();
   openEndModal();
 }
 
 function modeLabel(){
-  if(mode==='daily'||mode==='archive') return `${res.length===5?'Quick Daily':'Full Daily'} (${runDate})${mode==='archive'?' · Archive':''}`;
+  if(mode==='daily'||mode==='archive') return `Daily (${runDate})${mode==='archive'?' · Archive':''}`;
+  if(mode==='rush') return '60s Rush';
   if(mode==='chill') return 'Chill';
   if(mode==='sudden') return 'Sudden Death';
   if(mode==='tutorial') return 'Guided Practice';
@@ -2083,15 +2168,10 @@ function hideDialog(dialog){
     }
 
     if(mode==='daily'){
-      if(res.length===5){
-        st.quickDailiesPlayed=(st.quickDailiesPlayed||0)+1;
-        st.bestQuickDailyScore=Math.max(st.bestQuickDailyScore||0,total);
-      }else{
-        st.dailiesPlayed=(st.dailiesPlayed||0)+1;
-        st.bestDailyScore=Math.max(st.bestDailyScore||0,total);
-        st.totalDailyScore=(st.totalDailyScore||0)+total;
-        st.totalDailyTimeMs=(st.totalDailyTimeMs||0)+dur;
-      }
+      st.dailiesPlayed=(st.dailiesPlayed||0)+1;
+      st.bestDailyScore=Math.max(st.bestDailyScore||0,total);
+      st.totalDailyScore=(st.totalDailyScore||0)+total;
+      st.totalDailyTimeMs=(st.totalDailyTimeMs||0)+dur;
       st.totalDailyCorrect=(st.totalDailyCorrect||0)+correctCount;
       st.totalDailyPuzzles=(st.totalDailyPuzzles||0)+res.length;
     }
@@ -2099,6 +2179,13 @@ function hideDialog(dialog){
     if(mode==='archive'){
       st.archivesPlayed=(st.archivesPlayed||0)+1;
       st.totalArchiveCorrect=(st.totalArchiveCorrect||0)+correctCount;
+    }
+
+    if(mode==='rush'){
+      st.rushPlayed=(st.rushPlayed||0)+1;
+      st.rushBestSolved=Math.max(st.rushBestSolved||0, correctCount);
+      st.rushBestScore=Math.max(st.rushBestScore||0, total);
+      st.totalRushSolved=(st.totalRushSolved||0)+correctCount;
     }
 
     if(mode==='sudden'){
@@ -2109,7 +2196,7 @@ function hideDialog(dialog){
       st.totalSuddenSolved=(st.totalSuddenSolved||0)+solved;
     }
 
-    const perfect=mode!=='sudden' && res.length===10 && correctCount===10;
+    const perfect=mode!=='sudden' && mode!=='rush' && res.length===10 && correctCount===10;
     st.perfectRuns=milestonesBefore.perfect+(perfect?1:0);
     st.hardPerfectRuns=milestonesBefore.hardPerfect+(perfect && currentDiff==='hard'?1:0);
     st.cleanPerfectRuns=(st.cleanPerfectRuns||0)+(perfect && res.every(r=>!r.hinted)?1:0);
@@ -2126,16 +2213,26 @@ function openEndModal(){
   $('saveCard').classList.toggle('hidden',mode==='tutorial');
   set('resultTitle',mode==='tutorial'?'Practice complete.':'Run complete');
   const tutorialRun=mode==='tutorial';
+  const datedRun=mode==='daily'||mode==='archive';
   $('submitScoreBtn')?.classList.toggle('hidden',tutorialRun);
   $('copy')?.classList.toggle('hidden',tutorialRun);
-  if($('again')) $('again').textContent=tutorialRun?'Practise again':'Play again';
+  const againBtn=$('again'), copyBtn=$('copy');
+  if(againBtn){
+    againBtn.textContent=tutorialRun?'Practise again':mode==='daily'?'Play Classic':mode==='archive'?'Another day':'Play again';
+    againBtn.className=datedRun?'ghost':'primary heroAction';
+  }
+  if(copyBtn){
+    copyBtn.className=datedRun?'primary heroAction':'ghost';
+  }
   const previousStats=getStats();
+  const metricsBefore=AddOneFinishes.metrics(previousStats,getAchievements(),getHistory());
   const correctCount=res.filter(r=>r.correct).length;
-  const perfect = mode!=='sudden' && mode!=='tutorial' && res.length===10 && correctCount===10;
+  const perfect = mode!=='sudden' && mode!=='rush' && mode!=='tutorial' && res.length===10 && correctCount===10;
   const newBest =
     (mode==='chill' && total > (previousStats.bestChillScore||0)) ||
     (mode==='run' && total > (previousStats.bestRunScore||0)) ||
-    (mode==='daily' && total > (res.length===5?(previousStats.bestQuickDailyScore||0):(previousStats.bestDailyScore||0))) ||
+    (mode==='daily' && total > (previousStats.bestDailyScore||0)) ||
+    (mode==='rush' && (correctCount > (previousStats.rushBestSolved||0) || total > (previousStats.rushBestScore||0))) ||
     (mode==='sudden' && (correctCount > (previousStats.suddenBestSolved||0) || total > (previousStats.suddenBestScore||0)));
 
   const finishesBefore=earnedFinishes();
@@ -2188,11 +2285,11 @@ function openEndModal(){
     }
 
     set('mmeta', [modeLabel(),prettyDiffLabel(currentDiff),mode==='chill'?'No timer':sec+'s'].join(' · '));
-    renderResultDetails({perfect,newBest,newAchievements,correctCount,newFinishes});
+    renderResultDetails({perfect,newBest,newAchievements,correctCount,newFinishes,metricsBefore});
     renderFriendComparison();
 
     const g=$('mgrid'); g.innerHTML='';
-    const shown = (mode==='sudden') ? res.slice(-12) : res;
+    const shown = (mode==='sudden'||mode==='rush') ? res.slice(-12) : res;
     shown.forEach((r,i)=>{const d=document.createElement('div');d.className='mini '+(r.correct?'good':'bad');d.title='Puzzle '+(i+1)+': '+(r.correct?'solved':'revealed');g.appendChild(d);});
 
     if(newFinishes.length) showUnlockReveals(newFinishes);
@@ -2247,118 +2344,71 @@ if(dailyOutcome.milestone){
     box.append(copy,play,dismiss);
   }
 
-  function readWeekendProgress(chain){
-    try{
-      const saved=JSON.parse(store.get('aol_weekend_'+chain.date));
-      if(saved?.words===chain.words.join(' ') && Array.isArray(saved.results) &&
-        saved.results.length<chain.words.length) return saved;
-    }catch{}
-    return {words:chain.words.join(' '),results:[],draft:'',hinted:false,started:false};
-  }
-
-  function saveWeekendProgress(){
-    store.set('aol_weekend_'+weekendChain.date,JSON.stringify(weekendProgress));
-  }
-
-  function updateWeekendLead(){
-    const chain=AddOneWeekend.current(todayLondon());
-    const available=chain && AddOneWeekend.resolve(chain,all);
-    const progress=available ? readWeekendProgress(chain) : null;
-    const played=progress?.results.length||0;
-    $('weekendLead').classList.toggle('hidden',!available||played===available.length);
-    if(!available||played===available.length) return;
-    set('weekendDescription',played
-      ? `${played} of ${available.length} links played. Pick up where you left off.`
-      : `${available.length} linked solves. Work out where the new letters fit.`);
-    set('playWeekend',progress.started?'Continue chain →':'Play chain →');
-  }
-
-  function prepareWeekendLink(puzzle){
-    sChars=puzzle.s.split('');
-    aw=1;
-    tiles($('t1'),puzzle.sl,sChars,null,0);
-    $('row1').classList.add('row-locked');
-    $('row2').classList.add('hidden');
-    $('weekendAnswerForm').classList.remove('hidden');
-    const input=$('weekendAnswer');
-    input.maxLength=puzzle.ll;
-    input.value=weekendProgress.draft||'';
-    usedHintThisPuzzle=weekendProgress.hinted===true;
-    showWeekendHint(puzzle);
-    updateHintButton();
-  }
-
-  function showWeekendHint(puzzle){
-    set('weekendHint',usedHintThisPuzzle
-      ? `One new letter goes in position ${puzzle.xs[0]+1}, counting from the left.`
-      : '');
-  }
-
-  function readWeekendAnswer(){
-    if(!inRun||mode!=='weekend'||nexting||puzzleTransitioning) return;
-    const puzzle=run[idx];
-    const input=$('weekendAnswer');
-    const answer=input.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,puzzle.ll);
-    if(input.value!==answer) input.value=answer;
-    weekendProgress.draft=answer;
-    if(answer===puzzle.l){
-      lChars=answer.split('');
-      finish({});
-    }else{
-      saveWeekendProgress();
-      fb('');
+  let archiveMonth='';
+  function archivePlayedMap(){
+    const map=new Map();
+    for(const r of getHistory()){
+      if(r.mode!=='daily'&&r.mode!=='archive') continue;
+      const d=r.dailyDate||(r.completedAt||'').slice(0,10);
+      if(!d) continue;
+      const prev=map.get(d);
+      const perfect=r.totalPuzzles===10 && r.correct===10;
+      map.set(d,{perfect:(prev?.perfect)||perfect,best:Math.max(prev?.best||0,r.score||0)});
     }
+    try{
+      const raw=store.get(LSK_DAILY_DONE);const o=raw?JSON.parse(raw)||{}:{};
+      for(const key of Object.keys(o)){
+        const d=key.split('|')[0];
+        if(/^\d{4}-\d{2}-\d{2}$/.test(d) && !map.has(d)) map.set(d,{perfect:false,best:0});
+      }
+    }catch{}
+    return map;
   }
 
-  function checkWeekendAnswer(){
-    readWeekendAnswer();
-    if(nexting||!inRun||mode!=='weekend'||puzzleTransitioning) return;
-    const answer=$('weekendAnswer').value;
-    fb(answer.length===run[idx].ll?'Try another word. Keep the starting letters in order.':'Type the full answer.','warn');
-    if(answer.length===run[idx].ll) sfx('wrong');
-  }
-
-  function showWeekendResult(chain,progress){
-    const solved=progress.results.filter(result=>result.correct).length;
-    const clean=progress.results.filter(result=>result.correct&&!result.hinted).length;
-    set('weekendResultSummary',`${solved} of ${progress.results.length} links solved · ${clean} without a hint`);
-    const list=$('weekendResultLinks');
-    list.replaceChildren();
-    progress.results.forEach((result,index)=>{
-      const row=document.createElement('li');
-      row.textContent=chain.words[index]+' → '+chain.words[index+1];
-      const status=document.createElement('small');
-      status.textContent=!result.correct?'Revealed':result.hinted?'Solved with a position hint':'Solved';
-      row.appendChild(status);
-      list.appendChild(row);
-    });
-    showDialog($('weekendResult'),'#weekendResultClose');
-  }
-
-  function renderWeekendArchive(dialog){
-    let section=$('weekendArchive');
-    if(!section){
-      section=document.createElement('section');
-      section.id='weekendArchive';
-      section.innerHTML='<h3>Weekend Chain</h3><div id="weekendArchiveRows" class="weekendArchiveRows"></div>';
-      dialog.querySelector('.sheet').appendChild(section);
+  function renderArchiveCalendar(dialog){
+    const grid=$('archiveCalendar');
+    const title=$('archiveMonthLabel');
+    const prevBtn=$('archivePrev');
+    const nextBtn=$('archiveNext');
+    if(!grid||!title) return;
+    const minMonth=AddOneSocial.firstDate.slice(0,7);
+    const maxDate=ydayLondon();
+    const maxMonth=maxDate.slice(0,7);
+    if(!archiveMonth || archiveMonth<minMonth || archiveMonth>maxMonth) archiveMonth=maxMonth;
+    const [year,month]=archiveMonth.split('-').map(Number);
+    const monthDate=new Date(Date.UTC(year,month-1,1));
+    title.textContent=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}).format(monthDate);
+    prevBtn.disabled=archiveMonth<=minMonth;
+    nextBtn.disabled=archiveMonth>=maxMonth;
+    const played=archivePlayedMap();
+    const firstWeekday=(monthDate.getUTCDay()+6)%7; // Monday = 0
+    const daysInMonth=new Date(Date.UTC(year,month,0)).getUTCDate();
+    grid.replaceChildren();
+    for(const wd of ['M','T','W','T','F','S','S']){
+      const hd=document.createElement('span');hd.className='calWeekday';hd.textContent=wd;grid.appendChild(hd);
+    }
+    for(let i=0;i<firstWeekday;i++){
+      const pad=document.createElement('span');pad.className='calEmpty';grid.appendChild(pad);
     }
     const today=todayLondon();
-    const chains=AddOneWeekend.season.filter(chain=>chain.date<=today&&AddOneWeekend.resolve(chain,all));
-    section.classList.toggle('hidden',!chains.length);
-    const list=$('weekendArchiveRows');
-    list.replaceChildren();
-    const dates=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-    chains.reverse().forEach(chain=>{
-      const progress=readWeekendProgress(chain);
-      const complete=progress.results.length===chain.words.length-1;
-      const button=document.createElement('button');
-      button.className='ghost';
-      const action=complete?'View result':progress.started?'Continue chain':'Play chain';
-      button.textContent=dates.format(new Date(chain.date))+' · '+action;
-      button.onclick=()=>{hideDialog(dialog);startMode('weekend',chain);};
-      list.appendChild(button);
-    });
+    for(let day=1;day<=daysInMonth;day++){
+      const iso=`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const info=played.get(iso);
+      const valid=AddOneSocial.validDate(iso,today) && iso<today;
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className='calDay'+(info?(info.perfect?' perfect':' done'):'')+(iso===today?' today':'');
+      btn.disabled=!valid;
+      btn.innerHTML=`<span>${day}</span>${info?.perfect?'<i aria-hidden="true">★</i>':''}`;
+      btn.setAttribute('aria-label',iso+(info?(info.perfect?', perfect ten':', completed'):valid?', play archive':iso===today?', today (play from Home)':', unavailable'));
+      if(valid){
+        btn.onclick=()=>{
+          selectedChallenge={date:iso,diff:selectedDifficulty(),length:10,friend:null};
+          displayChallenge();hideDialog(dialog);startMode('archive');
+        };
+      }
+      grid.appendChild(btn);
+    }
   }
 
   function openArchive(){
@@ -2366,22 +2416,25 @@ if(dailyOutcome.milestone){
     if(!dialog){
       dialog=document.createElement('div');dialog.id='archiveModal';dialog.className='modal hidden';
       dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-hidden','true');dialog.setAttribute('aria-labelledby','archiveTitle');
-      dialog.innerHTML='<div class="sheet archiveSheet" tabindex="-1"><div class="row"><h2 id="archiveTitle">Another day. Another set.</h2><button id="archiveClose" class="ghost">Close</button></div><p>Revisit a date with the current puzzle collection. Archive play earns tile progress, with results separate from today’s Daily and streak.</p><label for="archiveDate">Choose a date</label><input id="archiveDate" type="date"><p id="archiveStatus" role="status"></p><button id="playArchive" class="primary">Play archive →</button><h3>Recent Daily results</h3><div id="archiveHistory"></div></div>';
+      dialog.innerHTML='<div class="sheet archiveSheet" tabindex="-1"><div class="row"><h2 id="archiveTitle">Another day. Another set.</h2><button id="archiveClose" class="ghost">Close</button></div><p>Tap any past day to play its ten-puzzle set. Archive play earns tile progress, separate from today’s Daily streak.</p><div class="archiveCalHeader"><button id="archivePrev" class="ghost iconBtn" aria-label="Previous month">←</button><b id="archiveMonthLabel"></b><button id="archiveNext" class="ghost iconBtn" aria-label="Next month">→</button></div><div id="archiveCalendar" class="archiveCalendar" role="grid" aria-label="Archive calendar"></div><div class="archiveLegend"><span><i class="dot done"></i>Played</span><span><i class="dot perfect"></i>Perfect 10</span></div><h3>Recent Daily results</h3><div id="archiveHistory"></div></div>';
       document.body.appendChild(dialog);
       $('archiveClose').onclick=()=>hideDialog(dialog);
-      $('playArchive').onclick=()=>{
-        const date=$('archiveDate').value;
-        if(!AddOneSocial.validDate(date,todayLondon())||date===todayLondon()){set('archiveStatus','Choose a past date from '+AddOneSocial.firstDate+' onwards.');return;}
-        selectedChallenge={date,diff:selectedDifficulty(),length:10,friend:null};displayChallenge();hideDialog(dialog);startMode('archive');
+      const shiftMonth=delta=>{
+        const [y,m]=archiveMonth.split('-').map(Number);
+        const d=new Date(Date.UTC(y,m-1+delta,1));
+        archiveMonth=`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`;
+        renderArchiveCalendar(dialog);
       };
+      $('archivePrev').onclick=()=>shiftMonth(-1);
+      $('archiveNext').onclick=()=>shiftMonth(1);
     }
-    $('archiveDate').min=AddOneSocial.firstDate;$('archiveDate').max=ydayLondon();$('archiveDate').value=ydayLondon();set('archiveStatus','');
-    const history=getHistory().filter(r=>r.mode==='daily'||r.mode==='archive').slice(-14).reverse();
+    archiveMonth=ydayLondon().slice(0,7);
+    renderArchiveCalendar(dialog);
+    const history=getHistory().filter(r=>r.mode==='daily'||r.mode==='archive').slice(-10).reverse();
     const list=$('archiveHistory');list.replaceChildren();
     if(!history.length) list.textContent='Your Daily and archive results will appear here.';
-    for(const r of history){const row=document.createElement('p');row.className='archiveResult';row.textContent=(r.dailyDate||r.completedAt.slice(0,10))+' · '+prettyDiffLabel(r.diff)+' · '+(r.totalPuzzles===5?'Quick':'Full')+' · '+r.correct+'/'+r.totalPuzzles+' · '+r.score.toLocaleString()+' pts'+(r.mode==='archive'?' · Archive':'');list.appendChild(row);}
-    renderWeekendArchive(dialog);
-    showDialog(dialog,'#archiveDate');
+    for(const r of history){const row=document.createElement('p');row.className='archiveResult';row.textContent=(r.dailyDate||r.completedAt.slice(0,10))+' · '+prettyDiffLabel(r.diff)+' · '+r.correct+'/'+r.totalPuzzles+' · '+r.score.toLocaleString()+' pts'+(r.mode==='archive'?' · Archive':'');list.appendChild(row);}
+    showDialog(dialog,'#archiveClose');
   }
 
   function submitScore(){
@@ -2390,7 +2443,7 @@ if(dailyOutcome.milestone){
     addLead({
       name,
       score:total,
-      mode:mode==='daily'&&res.length===5?'dailyQuick':mode,
+      mode,
       diff:currentDiff,
       when:(mode==='daily'||mode==='archive')?runDate:'',
       ms:mode==='chill'?null:runDurationMs(),
@@ -2404,7 +2457,7 @@ if(dailyOutcome.milestone){
   function closeLead(){ hideDialog($('lbmodal')); }
   function renderLead(){
     const filter=$('lbfilter').value||'all';
-    const list=loadLead().filter(x=>filter==='all'||x.mode===filter);
+    const list=loadLead().filter(x=>filter==='all'||x.mode===filter||(filter==='daily'&&x.mode==='dailyQuick'));
     const box=$('lblist');
     box.innerHTML='';
     if(!list.length){
@@ -2413,10 +2466,10 @@ if(dailyOutcome.milestone){
     }
     list.slice(0,30).forEach((e,i)=>{
       const meta=[
-  e.mode==='daily' ? 'Full Daily' : e.mode==='dailyQuick'?'Quick Daily (5)':e.mode==='archive'?'Archive':e.mode==='chill'?'Chill':(e.mode==='sudden' ? 'Sudden Death' : 'Classic'),
+  e.mode==='daily'||e.mode==='dailyQuick' ? 'Daily' : e.mode==='rush'?'60s Rush':e.mode==='archive'?'Archive':e.mode==='chill'?'Chill':(e.mode==='sudden' ? 'Sudden Death' : 'Classic'),
   e.diff ? ('• ' + e.diff) : '',
   e.when ? ('• ' + e.when) : '',
-  (e.mode==='sudden' && e.solved!=null) ? (`• Solved ${e.solved}`) : ''
+  ((e.mode==='sudden'||e.mode==='rush') && e.solved!=null) ? (`• Solved ${e.solved}`) : ''
 ].join(' ');
       const div=document.createElement('div');
       div.style.padding='10px';
@@ -2456,8 +2509,6 @@ if(dailyOutcome.milestone){
   if(confirm('Reset all stats on this device?')){
     setStats({});
     setHistory([]);
-    for(const chain of AddOneWeekend.season) store.set('aol_weekend_'+chain.date,'');
-    updateWeekendLead();
     store.set(LSK_ACHIEVEMENTS,'{}');
     store.set(LSK_PUZZLE_PERF,'{}');
     store.set('aol_finishes_v1','{}');
@@ -2483,19 +2534,13 @@ function renderStats(){
   });
   const unlocked=getAchievements();
   const history=getHistory();
-  const weekends=AddOneWeekend.season.flatMap(chain=>{
-    const saved=readWeekendProgress(chain);
-    if(saved.results.length!==chain.words.length-1) return [];
-    return [{mode:'weekend',completedAt:saved.completedAt||chain.date,
-      correct:saved.results.filter(result=>result.correct).length,totalPuzzles:saved.results.length}];
-  });
-  const modes={daily:'Daily',archive:'Archive',run:'Classic',chill:'Chill',sudden:'Sudden Death',weekend:'Weekend Chain'};
-  const recent=[...history,...weekends].filter(row=>row&&Object.hasOwn(modes,row.mode)&&Number.isFinite(Date.parse(row.completedAt)))
+  const modes={daily:'Daily',archive:'Archive',run:'Classic',rush:'60s Rush',chill:'Chill',sudden:'Sudden Death'};
+  const recent=history.filter(row=>row&&Object.hasOwn(modes,row.mode)&&Number.isFinite(Date.parse(row.completedAt)))
     .sort((a,b)=>Date.parse(b.completedAt)-Date.parse(a.completedAt)).slice(0,5);
   const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'});
   const activeStreak=[todayLondon(),ydayLondon()].includes(st.lastDailyDate)?st.dailyStreak||0:0;
   const bestStreak=Math.max(st.dailyLongestStreak||0,st.dailyStreak||0);
-  const total=AddOneFinishes.metrics(st,unlocked,history).solved+weekends.reduce((sum,row)=>sum+row.correct,0);
+  const total=AddOneFinishes.metrics(st,unlocked,history).solved;
   const format=value=>Math.round(Number(value||0)).toLocaleString();
   const row=(label,value)=>`<li><span>${label}</span><strong>${value}</strong></li>`;
   const score=(played,value)=>played?`${format(value)} pts`:'—';
@@ -2511,30 +2556,31 @@ function renderStats(){
     <section class="progressSection">
       <h3>Recent play</h3>
       ${recent.length?`<ul class="progressRows">${recent.map(item=>row(
-        `${item.mode==='daily'&&item.totalPuzzles===5?'Quick Daily':modes[item.mode]}<small>${dateFormat.format(new Date(item.completedAt))}</small>`,
-        `${format(item.correct)}/${format(item.totalPuzzles)} solved`
+        `${modes[item.mode]}<small>${dateFormat.format(new Date(item.completedAt))}</small>`,
+        item.mode==='rush'?`${format(item.correct)} solved`:`${format(item.correct)}/${format(item.totalPuzzles)} solved`
       )).join('')}</ul>`:'<p class="sub">Your completed games will appear here.</p>'}
     </section>
     <section class="progressSection">
       <h3>Personal bests</h3>
       <ul class="progressRows">
-        ${row('Full Daily',score(full,st.bestDailyScore))}
-        ${row('Quick Daily',score(st.quickDailiesPlayed,st.bestQuickDailyScore))}
+        ${row('Daily',score(full,st.bestDailyScore))}
         ${row('Classic',score(classic,st.bestRunScore))}
+        ${row('60s Rush',st.rushPlayed?`${format(st.rushBestSolved)} solved · ${format(st.rushBestScore)} pts`:'—')}
         ${row('Sudden Death',st.suddenPlayed?`${format(st.suddenBestSolved)} solved`:'—')}
         ${row('Chill',`${format(st.totalChillCorrect)} solved`)}
       </ul>
       <details class="progressDetails">
         <summary>More stats</summary>
         <ul class="progressRows">
-          ${row('Full Daily runs',format(full))}
-          ${row('Full Daily average score',score(full,full?(st.totalDailyScore||0)/full:0))}
-          ${row('Full Daily average time',full?fmtSec((st.totalDailyTimeMs||0)/full):'—')}
+          ${row('Daily runs',format(full))}
+          ${row('Daily average score',score(full,full?(st.totalDailyScore||0)/full:0))}
+          ${row('Daily average time',full?fmtSec((st.totalDailyTimeMs||0)/full):'—')}
           ${row('Daily accuracy',fmtPct(st.totalDailyCorrect||0,st.totalDailyPuzzles||0))}
           ${row('Classic runs',format(classic))}
           ${row('Classic average score',score(classic,classic?(st.totalRunScore||0)/classic:0))}
           ${row('Classic average time',classic?fmtSec((st.totalRunTimeMs||0)/classic):'—')}
           ${row('Classic accuracy',fmtPct(st.totalRunCorrect||0,st.totalRunPuzzles||0))}
+          ${row('60s Rush runs',format(st.rushPlayed))}
           ${row('Sudden Death best score',score(st.suddenPlayed,st.suddenBestScore))}
           ${row('Chill accuracy',fmtPct(st.totalChillCorrect||0,st.totalChillPuzzles||0))}
           ${row('Archive solves',format(st.totalArchiveCorrect))}
@@ -2626,6 +2672,9 @@ function renderStats(){
 function showHome(){
   clearRewards();
   stop();
+  manualPaused=false;
+  document.body.classList.remove('game-paused');
+  hideDialog($('pauseModal'));
   inRun=false;
   nexting=false;
   advanceQueued=false;
@@ -2640,6 +2689,7 @@ function showHome(){
   $('home').classList.remove('hidden');
   $('game').classList.add('hidden');
   $('homeIcon').classList.add('hidden');
+  $('pauseBtn')?.classList.add('hidden');
   header('home');
   set('time', (ROUND_RUN/1000).toFixed(1));
   set('num','0/10');
@@ -2648,20 +2698,23 @@ function showHome(){
 
   updateHintButton();
   updateModeUI();
-  updateWeekendLead();
 }
 
 function showGame(){
   document.body.classList.add('game-active');
   document.body.dataset.mode=mode;
-  $('modeTag').textContent=mode==='weekend'?'Weekend Chain':'Chill';
-  $('modeTag').classList.toggle('hidden',mode!=='chill'&&mode!=='weekend');
-  set('wordOneLabel',mode==='weekend'?'Starting word':'Word 1');
+  $('modeTag').textContent=mode==='rush'?'60s Rush':'Chill';
+  $('modeTag').classList.toggle('hidden',mode!=='chill'&&mode!=='rush');
+  set('wordOneLabel','Word 1');
   $('row2').classList.remove('hidden');
-  $('weekendAnswerForm').classList.add('hidden');
   $('home').classList.add('hidden');
   $('game').classList.remove('hidden');
   $('homeIcon').classList.remove('hidden');
+  const pBtn=$('pauseBtn');
+  if(pBtn){
+    pBtn.innerHTML=iconSvg('pause');
+    pBtn.classList.toggle('hidden',isUntimed());
+  }
   header('game');
 }
 
@@ -2707,23 +2760,13 @@ function startGuidedPuzzle(){
     return Array.from(m.values());
   }
 
-function startMode(which,chain=null){
-  const chainLinks=which==='weekend'&&chain?AddOneWeekend.resolve(chain,all):null;
-  if(which==='weekend'&&!chainLinks) return;
-  if(chainLinks){
-    weekendChain=chain;
-    weekendProgress=readWeekendProgress(chain);
-    if(weekendProgress.results.length===chainLinks.length){
-      return showWeekendResult(chain,weekendProgress);
-    }
-    weekendProgress.started=true;
-    saveWeekendProgress();
-  }
+function startMode(which){
   finishedDuration=0;
   runFailed=false;
+  manualPaused=false;
+  rushBonusMs=0;
   mode=which;
   currentDiff=selectedDifficulty();
-  checkpointPassed=false;
   runDate=(which==='archive'||which==='daily')?(selectedChallenge?.date||todayLondon()):'';
   if(which==='daily' && runDate<todayLondon()) mode='archive';
   total=0; res=[]; idx=0; nexting=false; advanceQueued=false; puzzleTransitioning=false;
@@ -2741,15 +2784,7 @@ hintStage = 0;
   if(pool.length<10) pool = all;
 
 
-  if(mode==='weekend'){
-    run=chainLinks;
-    res=weekendProgress.results;
-    total=res.reduce((sum,result)=>sum+result.points,0);
-    for(const result of res){
-      streak=result.correct&&!result.hinted?streak+1:0;
-      runBestStreak=Math.max(runBestStreak,streak);
-    }
-  }else if(mode==='daily'||mode==='archive'){
+  if(mode==='daily'||mode==='archive'){
     if(mode==='daily' && isDailyDone(currentDiff)){
       const ok=confirm(`You’ve already completed today’s Daily (${todayLondon()}) for ${currentDiff}. Replay anyway?`);
       if(!ok) return;
@@ -2759,7 +2794,7 @@ hintStage = 0;
     size=Math.min(10, pool.length);
     const seedBase=`aol|${runDate}|${currentDiff}`;
     run = buildRun(pool, size, seedBase);
-  }else if(mode==='sudden'){
+  }else if(mode==='sudden'||mode==='rush'){
     size=999999;
     run = buildRun(pool, Math.min(300, pool.length));
   }else{
@@ -2767,14 +2802,14 @@ hintStage = 0;
     run = buildRun(pool, size);
   }
 
-  if(mode!=='sudden') size=run.length;
+  if(mode!=='sudden'&&mode!=='rush') size=run.length;
   inRun=true;
   runStartMs=Date.now();
 
   showGame();
   renderProg();
   $('give').disabled=false;
-  setPuzzle(mode==='weekend'?res.length:0);
+  setPuzzle(0);
 }
   // Expose minimal API for inline fallback
   window.__AOL_START = function(which){
@@ -2783,12 +2818,34 @@ hintStage = 0;
     return startMode(which);
   };
 
+  function openExitConfirm(){
+    if(!inRun) return showHome();
+    if(manualPaused) hideDialog($('pauseModal'));
+    else{
+      manualPaused=true;
+      pauseForInterruption();
+      document.body.classList.add('game-paused');
+    }
+    showDialog($('exitModal'),'#exitStay');
+  }
+
+  function closeExitConfirm(){
+    hideDialog($('exitModal'));
+    if(!inRun) return;
+    manualPaused=false;
+    document.body.classList.remove('game-paused');
+    resumeFromInterruption(true);
+  }
+
   function homeHandler(force=false){
     closeModal(); closeLead();
-    if(inRun && !force && mode!=='weekend'){
-      const ok=confirm('Return to Home? Your current game will end.');
-      if(!ok) return;
+    if(inRun && !force){
+      return openExitConfirm();
     }
+    hideDialog($('exitModal'));
+    hideDialog($('pauseModal'));
+    manualPaused=false;
+    document.body.classList.remove('game-paused');
     inRun=false; nexting=false; stop();
     showHome();
   }
@@ -2864,8 +2921,9 @@ hintStage = 0;
         else if(openDialog.id==='statsModal') hideDialog(openDialog);
         else if(openDialog.id==='collectionModal') closeCollection();
         else if(openDialog.id==='unlockModal') finishUnlockReveals();
-        else if(openDialog.id==='checkpointModal') {hideDialog(openDialog);checkpointPassed=true;nextWord(true);}
-        else if(openDialog.id==='archiveModal'||openDialog.id==='weekendResult') hideDialog(openDialog);
+        else if(openDialog.id==='pauseModal') closePause();
+        else if(openDialog.id==='exitModal') closeExitConfirm();
+        else if(openDialog.id==='archiveModal') hideDialog(openDialog);
         else closeModal();
         return;
       }
@@ -2882,17 +2940,12 @@ hintStage = 0;
     }
     const k=e.key;
     if(!inRun || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
-    if(mode==='weekend'){
-      if(k==='Enter'&&e.target.tagName==='BUTTON') return;
-      if(!nexting){
-        if(k==='Enter'){e.preventDefault();return checkWeekendAnswer();}
-        if(k!=='Backspace'&&!/^[a-zA-Z]$/.test(k)) return;
-        e.preventDefault();
-        const input=$('weekendAnswer');
-        input.focus();
-        input.value=k==='Backspace'?input.value.slice(0,-1):input.value+k;
-        return readWeekendAnswer();
-      }
+    if(k==='Escape' && !isUntimed() && (!nexting || mode==='rush')){e.preventDefault();return openPause();}
+    if((k==='Tab'||k==='ArrowDown'||k==='ArrowUp') && !nexting && !wordOneLocked){
+      e.preventDefault();
+      aw=k==='ArrowUp'?0:k==='ArrowDown'?1:(aw===0?1:0);
+      fb(aw===0?'Editing Word 1.':'Editing Word 2 — solve it to jump ahead.');
+      return requestAnimationFrame(highlight);
     }
     if(k==='Enter'){e.preventDefault();return key('ENTER');}
     if(k==='Backspace'){e.preventDefault();return key('DEL');}
@@ -2901,9 +2954,8 @@ hintStage = 0;
 
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){soundEngine?.stop({fade:.018});soundEngine?.setVolume(0);pauseForInterruption();}
-    else {
+    else if(!manualPaused) {
       resumeFromInterruption();
-      if(!$('home').classList.contains('hidden')) updateWeekendLead();
     }
   });
 
@@ -2922,20 +2974,15 @@ hintStage = 0;
   on('openCollection',()=>openCollection());
   on('practice', startGuidedPuzzle);
   on('archiveBtn',openArchive);
-  on('playWeekend',()=>{
-    const chain=AddOneWeekend.current(todayLondon());
-    if(chain) startMode('weekend',chain);
-    else updateWeekendLead();
-  });
-  on('weekendResultClose',()=>hideDialog($('weekendResult')));
-  $('weekendAnswer').addEventListener('input',event=>{
-    if(!event.isComposing) readWeekendAnswer();
-  });
-  $('weekendAnswer').addEventListener('compositionend',readWeekendAnswer);
-  $('weekendAnswerForm').addEventListener('submit',event=>{
-    event.preventDefault();
-    checkWeekendAnswer();
-  });
+  on('pauseBtn',openPause);
+  on('resumeGame',closePause);
+  on('pauseHome',()=>homeHandler(true));
+  on('exitStay',closeExitConfirm);
+  on('exitConfirm',()=>homeHandler(true));
+  on('brandHome',()=>{ if(inRun) homeHandler(false); });
+  $('brandHome')?.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&inRun){ e.preventDefault(); homeHandler(false); } });
+  window.addEventListener('pointerdown',unlockAudio,{passive:true});
+  window.addEventListener('keydown',unlockAudio);
   on('copyText',async()=>{
     try{await navigator.clipboard.writeText($('shareText').value);set('shareStatus','Results copied. Ready to paste.');}
     catch{$('shareText').focus();$('shareText').select();set('shareStatus','Your text is selected. Copy it using your device’s copy command.');}
@@ -2964,7 +3011,13 @@ on('hintBtn', useHint);
   on('next', ()=>nextWord(true));
 
   on('close', closeModal);
-  on('again', ()=>{ closeModal(); mode==='tutorial' ? startGuidedPuzzle() : startMode(mode); });
+  on('again', ()=>{
+    closeModal();
+    if(mode==='tutorial') return startGuidedPuzzle();
+    if(mode==='daily') return startMode('run');
+    if(mode==='archive') return openArchive();
+    startMode(mode);
+  });
   on('copy', copyShare);
   on('submitScoreBtn', submitScore);
   on('mhome', ()=>homeHandler(true));
@@ -3026,7 +3079,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   });
 }
 
-  setInterval(()=>{ if(inRun && mode==='sudden') ensureSuddenBuffer(); }, 500);
+  setInterval(()=>{ if(inRun && (mode==='sudden'||mode==='rush')) ensureSuddenBuffer(); }, 500);
 
 
 })();

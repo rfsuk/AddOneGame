@@ -16,6 +16,13 @@
 @keyframes pressedStamp{0%{opacity:0;transform:translateY(-3px) scale(1.25) rotate(-7deg)}55%{opacity:1;transform:translateY(1px) scale(.96) rotate(1deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
 .resultBar{position:relative;isolation:isolate;min-height:32px;margin-top:18px}
 .solveGain{position:absolute;bottom:calc(100% + 3px);left:0;right:0;text-align:center;pointer-events:none;font-size:15px;line-height:1.2;font-weight:650;color:var(--g);font-variant-numeric:tabular-nums}
+.solveBadge{position:absolute;bottom:calc(100% + 26px);left:50%;transform:translateX(-50%);pointer-events:none;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;border:1px solid var(--a);background:color-mix(in srgb,var(--a) 16%,var(--panel));color:var(--a)}
+.solveBadge[data-tone="good"]{border-color:var(--g);background:color-mix(in srgb,var(--g) 16%,var(--panel));color:var(--g)}
+.solveBadge[data-tone="warm"]{border-color:var(--w);background:color-mix(in srgb,var(--w) 18%,var(--panel));color:var(--w)}
+#t2.word-fuse{animation:wordFuse 260ms cubic-bezier(.2,.8,.25,1) both}
+@keyframes wordFuse{0%{gap:var(--tile-gap,7px)}45%{gap:max(2px,calc(var(--tile-gap,7px) - 3px))}100%{gap:var(--tile-gap,7px)}}
+#time.time-bonus{color:var(--g)!important;animation:timeBonusPop 520ms ease-out}
+@keyframes timeBonusPop{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
 #game.puzzle-out{animation:trayOut 100ms ease-in both}
 #game.puzzle-in{animation:trayIn 180ms ease-out both}
 @keyframes trayOut{to{opacity:0;transform:translateY(-3px)}}
@@ -41,4 +48,4 @@
 .perfectResult #resultTitle{animation:perfectArrive 650ms ease-out}
 @keyframes perfectArrive{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.tile.miss,.streakMeter.streak-rise,.streakMeter.streak-flourish,.perfectResult #resultTitle{animation:none!important}.word-resolved::after{animation:none!important;opacity:0!important}.perfectResult #mscore{text-shadow:none}}
-@media(prefers-reduced-motion:reduce){.tile,.key.hit,.pip.stamped,.revealTile,.revealTile::after,.streakMeter.bump,#game.puzzle-in,#game.puzzle-out{animation:none!important;transition:none!important}.solveGain{display:none!important}.tile.transfer-source{color:var(--skin-ink)!important}}
+@media(prefers-reduced-motion:reduce){.tile,.key.hit,.pip.stamped,.revealTile,.revealTile::after,.streakMeter.bump,#game.puzzle-in,#game.puzzle-out,#t2.word-fuse,#time.time-bonus{animation:none!important;transition:none!important}.solveGain,.solveBadge{display:none!important}.tile.transfer-source{color:var(--skin-ink)!important}}
