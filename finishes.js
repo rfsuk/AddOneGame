@@ -20,10 +20,13 @@
     {id:'obsidian',name:'Obsidian',group:'After hours',tier:'Epic',description:'Volcanic black. Razor-sharp reflections.',metric:'hardPerfect',target:1,goal:'Finish a perfect Hard run'},
     {id:'neon',name:'Neon',group:'After hours',tier:'Epic',description:'Electric lime on a midnight circuit.',metric:'fast',target:10,goal:'Solve 10 puzzles in under 5 seconds without hints'},
     {id:'lava',name:'Lava',group:'After hours',tier:'Epic',description:'Molten seams beneath dark volcanic rock.',metric:'sudden',target:15,goal:'Solve 15 in one Sudden Death run'},
+    {id:'blueprint',name:'Blueprint',group:'After hours',tier:'Rare',description:'Drafting blue with crisp architectural gridlines.',metric:'expertSolved',target:25,goal:'Solve 25 Expert puzzles'},
     {id:'galaxy',name:'Galaxy',group:'After hours',tier:'Epic',description:'Violet nebulae with a field of stars.',metric:'solved',target:500,goal:'Solve 500 puzzles'},
+    {id:'citrine',name:'Citrine',group:'Elements',tier:'Epic',description:'Faceted amber crystal catching bright morning light.',metric:'rush',target:12,goal:'Solve 12 in one 60s Rush'},
     {id:'rainbow',name:'Rainbow',group:'Spectrum',tier:'Legendary',description:'The full spectrum, always in motion.',metric:'perfect',target:10,goal:'Finish 10 perfect runs'},
     {id:'aurora',name:'Aurora',group:'Spectrum',tier:'Legendary',description:'Green and violet curtains of light.',metric:'streak',target:25,goal:'Solve 25 in a row without hints'},
     {id:'holographic',name:'Holographic',group:'Spectrum',tier:'Legendary',description:'Iridescent foil that shifts as you play.',metric:'hardPerfect',target:3,goal:'Finish 3 perfect Hard runs'},
+    {id:'eclipse',name:'Eclipse',group:'Spectrum',tier:'Legendary',description:'Matte obsidian ringed by a drifting solar corona.',metric:'expertPerfect',target:1,goal:'Finish a perfect 10-puzzle Expert run'},
     {id:'moonstone',name:'Moonstone',group:'Spectrum',tier:'Legendary',description:'Milky opal with a lunar blue sheen.',metric:'dailyStreak',target:30,goal:'Build a 30-day Daily streak'}
   ];
   function metrics(stats={},achievements={},history=[]){
@@ -33,12 +36,15 @@
       games:Math.max((stats.runsPlayed||0)+(stats.dailiesPlayed||0)+(stats.quickDailiesPlayed||0)+(stats.archivesPlayed||0)+(stats.suddenPlayed||0)+(stats.chillPlayed||0)+(stats.rushPlayed||0),achievements.first_finish?1:0),
       solved:(stats.totalRunCorrect||0)+(stats.totalDailyCorrect||0)+(stats.totalSuddenSolved||0)+(stats.totalChillCorrect||0)+(stats.totalArchiveCorrect||0)+(stats.totalRushSolved||0),
       perfect:Math.max(stats.perfectRuns||0,perfectHistory.length,achievements.perfect_ten?1:0),
-      hardPerfect:Math.max(stats.hardPerfectRuns||0,perfectHistory.filter(r=>r.diff==='hard').length,achievements.hard_perfect?1:0),
+      hardPerfect:Math.max(stats.hardPerfectRuns||0,perfectHistory.filter(r=>r.diff==='hard'||r.diff==='expert').length,achievements.hard_perfect?1:0),
+      expertSolved:Math.max(stats.totalExpertSolved||0,history.filter(r=>r.diff==='expert').reduce((sum,r)=>sum+(r.correct||0),0)),
+      expertPerfect:Math.max(stats.expertPerfectRuns||0,perfectHistory.filter(r=>r.diff==='expert').length,achievements.expert_perfect?1:0),
       clean:stats.cleanPerfectRuns||0,
       daily:(stats.dailiesPlayed||0)+(stats.quickDailiesPlayed||0),
       dailyStreak:Math.max(stats.dailyLongestStreak||0,stats.dailyStreak||0),
       streak:stats.longestSolveStreak||0,
       sudden:stats.suddenBestSolved||0,
+      rush:stats.rushBestSolved||0,
       fast:stats.fastSolves||0
     };
   }
@@ -47,17 +53,18 @@
     return {value:Math.min(value,finish.target),target:finish.target,unlocked:value>=finish.target};
   }
   function nearest(values,earned={}){
-    const units={solved:'solves',games:'games',perfect:'perfect runs',hardPerfect:'perfect Hard runs',clean:'perfect runs without hints',daily:'Daily runs',dailyStreak:'days in a Daily streak',streak:'consecutive solves',sudden:'solves in Sudden Death',fast:'fast solves'};
+    const units={solved:'solves',games:'games',perfect:'perfect runs',hardPerfect:'perfect Hard runs',expertSolved:'Expert solves',expertPerfect:'perfect Expert runs',clean:'perfect runs without hints',daily:'Daily runs',dailyStreak:'days in a Daily streak',streak:'consecutive solves',sudden:'solves in Sudden Death',rush:'solves in 60s Rush',fast:'fast solves'};
     return catalog.filter(f=>!earned[f.id] && !progress(f,values).unlocked).map(f=>{
       const p=progress(f,values);
       const remaining=p.target-p.value;
       const unit=units[f.metric]||'steps';
-      const singular={solves:'solve',games:'game','perfect runs':'perfect run','perfect Hard runs':'perfect Hard run','perfect runs without hints':'perfect run without hints','Daily runs':'Daily run','fast solves':'fast solve'};
+      const singular={solves:'solve',games:'game','perfect runs':'perfect run','perfect Hard runs':'perfect Hard run','Expert solves':'Expert solve','perfect Expert runs':'perfect Expert run','perfect runs without hints':'perfect run without hints','Daily runs':'Daily run','fast solves':'fast solve'};
       let remainingText=remaining.toLocaleString()+' '+(remaining===1?(singular[unit]||unit):unit)+' to go';
       if(f.metric==='fast') remainingText=remaining+' more '+(remaining===1?'solve':'solves')+' under 5s, without hints';
       if(f.metric==='dailyStreak') remainingText='Reach a '+f.target+'-day Daily streak';
       if(f.metric==='streak') remainingText='Reach '+f.target+' consecutive solves';
       if(f.metric==='sudden') remainingText='Solve '+f.target+' in one Sudden Death run';
+      if(f.metric==='rush') remainingText='Solve '+f.target+' in one 60s Rush';
       return {finish:f,...p,remaining,remainingText,ratio:p.value/p.target,unit};
     }).sort((a,b)=>b.ratio-a.ratio || a.remaining-b.remaining || a.target-b.target)[0]||null;
   }

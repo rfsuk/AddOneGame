@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#141d20" />
 <meta name="description" content="Solve a clue, then transform the answer by adding one, two, or three letters." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Add One — Daily Word Transformation" />
+<meta property="og:description" content="Add 1–3 letters to turn one word into another. Play today’s 10-puzzle Daily, 60s Rush, Chill, or Expert." />
+<meta property="og:url" content="https://rfsuk.github.io/AddOneGame/" />
+<meta property="og:image" content="https://rfsuk.github.io/AddOneGame/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Add One — Daily Word Transformation" />
+<meta name="twitter:description" content="Add 1–3 letters to turn one word into another." />
+<meta name="twitter:image" content="https://rfsuk.github.io/AddOneGame/og-card.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -112,35 +123,58 @@
   <button id="how" class="ghost">How to play ↗</button>
 </div>
 <div class="hero">
-  <div class="eyebrow">A word game with a twist.</div>
-  <h1>Small addition.<br><em>New possibilities.</em></h1>
   <div class="heroMachine" aria-label="Four becomes flour by adding L">
     <div class="demoWord small" aria-hidden="true"><span class="demoTile finishSurface">F</span><span class="demoTile finishSurface">O</span><span class="demoTile finishSurface">U</span><span class="demoTile finishSurface">R</span></div>
     <span class="demoArrow" aria-hidden="true">→</span>
     <div class="demoWord" aria-hidden="true"><span class="demoTile finishSurface">F</span><span class="demoTile added">L</span><span class="demoTile finishSurface">O</span><span class="demoTile finishSurface">U</span><span class="demoTile finishSurface">R</span></div>
   </div>
-  <p>Solve the clues. Add the missing letters.<br>Watch one word become another.</p>
+  <p>Add 1–3 letters to turn one word into another.</p>
 </div>
-<div class="dailyInvitation"><div><div class="eyebrow" id="dailyDate"></div><b id="dailyHeadline">Your daily challenge.</b><p id="dailyRitual">Ten word transformations. One fresh challenge.</p></div><span class="dailyStamp" aria-hidden="true">✳</span></div>
-<div id="bankStatus" class="bankStatus hidden"></div>
-<div class="modeCards" role="group" aria-label="Game mode">
-  <button class="modeCard" data-mode="daily" aria-pressed="true"><span>Daily</span><small>A fresh set of ten</small></button>
-  <button class="modeCard" data-mode="run" aria-pressed="false"><span>Classic</span><small>Ten fresh puzzles</small></button>
-  <button class="modeCard" data-mode="rush" aria-pressed="false"><span>60s Rush</span><small>Chain solves. +4s each.</small></button>
-  <button class="modeCard" data-mode="chill" aria-pressed="false"><span>Chill</span><small>No clock. Your pace.</small></button>
-  <button class="modeCard" data-mode="sudden" aria-pressed="false"><span>Sudden death</span><small>15 seconds. One life.</small></button>
-</div>
-<select id="modeSelect" class="hidden" aria-label="Game mode"><option value="daily" selected>Daily</option><option value="run">Classic</option><option value="rush">60s Rush</option><option value="chill">Chill</option><option value="sudden">Sudden Death</option></select>
-<div class="actions homeActions">
-  <div class="difficultyRow"><span>Difficulty</span><div id="diffButtons" class="difficultyButtons" role="group" aria-label="Difficulty">
-    <button class="ghost" data-diff="easy">Easy</button><button class="ghost" data-diff="medium">Medium</button><button class="ghost" data-diff="hard">Hard</button><button class="ghost active" data-diff="mix">Mixed</button>
-  </div></div>
-  <div id="modeDesc" class="modeDesc"></div>
-  <button id="startSelected" class="primary">Play today’s puzzle →</button>
+<section class="dailyHeroCard" aria-labelledby="dailyHeadline">
+  <div class="dailyHeroTop">
+    <div>
+      <div class="eyebrow" id="dailyDate"></div>
+      <h2 id="dailyHeadline">Today’s challenge.</h2>
+      <p id="dailyRitual">Ten progressive puzzles. Same set for everyone.</p>
+    </div>
+    <span class="dailyStamp" aria-hidden="true">✳</span>
+  </div>
+  <div id="dailyTrophyBar" class="dailyTrophyBar hidden">
+    <strong id="dailyTrophyScore"></strong>
+    <span id="dailyCountdown"></span>
+  </div>
+  <div id="dailyShieldNote" class="dailyShieldNote hidden"></div>
+  <div class="dailyHeroActions">
+    <button id="playDailyPrimary" class="primary dailyHeroBtn">Play today’s challenge →</button>
+    <button id="shareDailyHome" class="primary dailyHeroBtn hidden">Share today’s result</button>
+    <button id="replayDailyHome" class="ghost dailyReplayBtn hidden">Replay</button>
+  </div>
+  <div id="dailyHomeStatus" class="dailyHomeStatus hidden" role="status" aria-live="polite"></div>
+</section>
+<div id="bankStatus" class="bankStatus hidden" role="alert">
+  <span id="bankStatusText"></span>
+  <button id="retryBank" class="ghost compactAction" type="button">Retry</button>
 </div>
 <div id="challengeInvitation" class="challengeInvitation hidden" role="status"></div>
-<div class="homeLinks"><button id="practice" class="ghost">Try a practice puzzle</button><button id="archiveBtn" class="ghost">Archive</button><button id="statsBtn" class="ghost">Your progress</button><button id="leader" class="ghost">Local scores</button></div>
-<button id="openCollection" class="collectionLaunch ghost"><span class="collectionLaunchTiles" aria-hidden="true"><i>A</i><i>+</i><i>B</i></span><span><b>Tile collection</b><small id="equippedFinish">Paper equipped</small></span><span class="collectionLaunchCount"><b id="collectionCount"></b><small>Explore →</small></span></button>
+<section class="homeSection" aria-labelledby="moreWaysHeading">
+  <div class="homeSectionHeader">
+    <span class="eyebrow" id="moreWaysHeading">More ways to play</span>
+  </div>
+  <div class="modeCards" role="group" aria-label="Other game modes">
+    <div class="modeCardWrap" data-card="run"><button class="modeCard" data-mode="run"><span><em class="modeDot" aria-hidden="true"></em>Classic <i>→</i></span><small>Timed · 10 puzzles · Streak chase</small><em class="modeCardMeta" data-meta="run">Mixed</em></button><button class="modeGear hidden" data-gear="run" aria-label="Classic settings" title="Change difficulty or view rules">⚙</button></div>
+    <div class="modeCardWrap" data-card="rush"><button class="modeCard" data-mode="rush"><span><em class="modeDot" aria-hidden="true"></em>60s Rush <i>→</i></span><small>Shared clock · Clean solves +4s</small><em class="modeCardMeta" data-meta="rush">Mixed</em></button><button class="modeGear hidden" data-gear="rush" aria-label="60s Rush settings" title="Change difficulty or view rules">⚙</button></div>
+    <div class="modeCardWrap" data-card="chill"><button class="modeCard" data-mode="chill"><span><em class="modeDot" aria-hidden="true"></em>Chill <i>→</i></span><small>Untimed · Unlimited hints</small><em class="modeCardMeta" data-meta="chill">Mixed</em></button><button class="modeGear hidden" data-gear="chill" aria-label="Chill settings" title="Change difficulty or view rules">⚙</button></div>
+    <div class="modeCardWrap" data-card="sudden"><button class="modeCard" data-mode="sudden"><span><em class="modeDot" aria-hidden="true"></em>Sudden death <i>→</i></span><small>15s per puzzle · One life</small><em class="modeCardMeta" data-meta="sudden">Mixed</em></button><button class="modeGear hidden" data-gear="sudden" aria-label="Sudden Death settings" title="Change difficulty or view rules">⚙</button></div>
+  </div>
+</section>
+<section class="homeSection" aria-labelledby="yourProgressHeading">
+  <div class="homeSectionHeader">
+    <span class="eyebrow" id="yourProgressHeading">Your progress</span>
+    <button id="practice" class="ghost textLink">Try a practice puzzle ↗</button>
+  </div>
+  <button id="openCollection" class="collectionLaunch ghost"><span class="collectionLaunchTiles" aria-hidden="true"><i>A</i><i>+</i><i>B</i></span><span><b>Tile collection</b><small id="equippedFinish">Paper equipped</small></span><span class="collectionLaunchCount"><b id="collectionCount"></b><small>Explore →</small></span></button>
+  <div class="homeLinks"><button id="statsBtn" class="ghost">Stats &amp; streaks</button><button id="archiveBtn" class="ghost">Daily archive</button><button id="leader" class="ghost">Local scores</button></div>
+</section>
 <div class="installHome"><button id="installGame" class="installGame hidden" aria-describedby="installNote">↓ Install Add One</button><span id="installNote" class="hidden">Your home screen. One tap to play.</span><p id="installHelp" class="hidden" role="status" aria-live="polite"></p></div>
 <p class="homeNote">ONE WORD. A FEW LETTERS. A NEW PERSPECTIVE.</p>
     </div>
@@ -187,7 +221,7 @@
       <div id="playTip" class="playTip hidden">Solve Word 1 first, or tap Word 2 to jump ahead.</div>
       <div id="revelation" class="revelation hidden"><div><span class="eyebrow">THE CONNECTION</span><p id="revelationText" role="status" aria-live="polite" aria-atomic="true"></p></div><button id="replayRevelation" class="ghost" aria-label="Replay the answer transformation">Replay ↻</button></div>
       <div class="resultBar">
-        <span id="solveGain" class="solveGain hidden" aria-hidden="true"></span><span id="solveBadge" class="solveBadge hidden" aria-hidden="true"></span><div id="fb" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <span id="solveGain" class="solveGain hidden" aria-hidden="true"></span><span id="solveBadge" class="solveBadge hidden" aria-hidden="true"></span><div id="fb" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div><div id="solveBreakdown" class="solveBreakdown hidden" aria-live="polite"></div>
         
       </div>
     </div>
@@ -216,6 +250,29 @@
     <div class="actions">
       <button id="exitStay" class="primary">Keep playing</button>
       <button id="exitConfirm" class="ghost">Exit to Home</button>
+    </div>
+  </div>
+</div>
+
+<div id="modeBriefModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="briefTitle">
+  <div class="sheet briefSheet" tabindex="-1">
+    <div class="row">
+      <div><div class="eyebrow" id="briefEyebrow">GAME MODE</div><h2 id="briefTitle" style="margin:4px 0 0">Classic</h2></div>
+      <button id="briefClose" class="ghost">Close</button>
+    </div>
+    <div id="briefVisual" class="briefVisual" aria-hidden="true"></div>
+    <p id="briefDesc" class="briefDesc"></p>
+    <div id="briefPills" class="briefPills"></div>
+    <div class="briefDiffBlock">
+      <div class="eyebrow">DIFFICULTY</div>
+      <div id="diffButtons" class="difficultyButtons briefDiffButtons" role="group" aria-label="Difficulty">
+        <button class="ghost active" data-diff="mix">Mixed</button><button class="ghost" data-diff="easy">Easy</button><button class="ghost" data-diff="medium">Medium</button><button class="ghost" data-diff="hard">Hard</button><button class="ghost" data-diff="expert">Expert</button>
+      </div>
+      <p id="briefDiffDesc" class="sub briefDiffDesc"></p>
+    </div>
+    <label class="briefSkip"><input type="checkbox" id="skipModeIntro" /><span>Don’t show this intro again <small>(use ⚙ on the card to change difficulty later)</small></span></label>
+    <div class="actions">
+      <button id="launchBriefMode" class="primary heroAction">Play Classic →</button>
     </div>
   </div>
 </div>
@@ -287,6 +344,7 @@
   const LSK_PUZ='aol_puz_cache';
 const LSK_LEAD='aol_lead';
 const LSK_DAILY_DONE='aol_daily_done';
+const LSK_DAILY_LAST='aol_daily_last_v1';
 const LSK_STATS='aol_stats_v1';
 const HOW_KEY='aol_how_seen_v1';
 const LSK_THEME='aol_theme';
@@ -350,15 +408,85 @@ function animateNumber(el,from,to,duration=280,format=n=>String(n)){
   el._countRaf=requestAnimationFrame(step);
 }
 
+function readTodayDailyResult(){
+  try{
+    const saved=JSON.parse(store.get(LSK_DAILY_LAST)||'null');
+    if(saved && saved.date===todayLondon() && Array.isArray(saved.results) && saved.results.length) return saved;
+  }catch{}
+  return null;
+}
+
+function nextDailyCountdownText(){
+  try{
+    const now=new Date();
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(now);
+    const get=t=>Number(parts.find(p=>p.type===t)?.value||0);
+    const secsLeft=Math.max(60, 86400 - (get('hour')*3600 + get('minute')*60 + get('second')));
+    const h=Math.floor(secsLeft/3600), m=Math.floor((secsLeft%3600)/60);
+    return `Next Daily in ${h}h ${String(m).padStart(2,'0')}m`;
+  }catch{return 'New puzzles tomorrow';}
+}
+
+async function shareTodayDaily(){
+  const saved=readTodayDailyResult();
+  if(!saved) return;
+  const share=AddOneSocial.shareResult({mode:'daily',date:saved.date,diff:'mix',score:saved.score,results:saved.results,durationMs:saved.durationMs||0});
+  const note=$('dailyHomeStatus');
+  const tell=msg=>{if(note){note.textContent=msg;note.classList.remove('hidden');}};
+  if(navigator.share){
+    try{await navigator.share({title:share.title,text:share.text});tell('Results shared.');return;}
+    catch(err){if(err?.name==='AbortError')return;}
+  }
+  try{
+    if(!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(share.text);
+    tell('Results copied. Ready to paste.');
+  }catch{tell('Copy unavailable here — replay or view in Results to copy text.');}
+}
+
 function refreshRitual(){
   const st=getStats();
   const date=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'Europe/London'}).format(new Date());
   set('dailyDate',date);
-  const done=isDailyDone(selectedDifficulty());
-  set('dailyHeadline',done?'Daily complete. Nicely done.':'Your daily challenge.');
-  const current=st.lastDailyDate===todayLondon() || st.lastDailyDate===ydayLondon();
+  const done=isDailyDone('mix');
+  const savedDaily=done?readTodayDailyResult():null;
+  set('dailyHeadline',done?'Daily complete. Nicely done.':'Today’s challenge.');
+  const today=todayLondon(), yday=ydayLondon(), twoAgo=twoDaysAgoLondon();
+  const shieldHeld=(st.streakShield||0)>0;
+  const protectedGap=!done && st.lastDailyDate===twoAgo && shieldHeld;
+  const current=st.lastDailyDate===today || st.lastDailyDate===yday || protectedGap;
   const days=current?(st.dailyStreak||0):0;
-  set('dailyRitual',done?'Today’s ten-puzzle set is complete. New puzzles tomorrow.':days>0?days+'-day daily streak. Ten puzzles to keep it going.':'Ten word transformations. One fresh challenge.');
+  set('dailyRitual',done?'Same ten puzzles for everyone today.':protectedGap?`${days}-day streak protected by your Streak Shield — play today to keep it alive.`:days>0?`${days}-day daily streak. Ten progressive puzzles — same set for everyone.`:'Ten progressive puzzles. Same set for everyone.');
+  const trophy=$('dailyTrophyBar');
+  if(trophy){
+    trophy.classList.toggle('hidden',!done);
+    if(done){
+      set('dailyTrophyScore',savedDaily?`${savedDaily.solved}/${savedDaily.total} · ${Number(savedDaily.score||0).toLocaleString()} pts`:'10 puzzles completed');
+      set('dailyCountdown',nextDailyCountdownText());
+    }
+  }
+  const shieldEl=$('dailyShieldNote');
+  if(shieldEl){
+    const showShield=shieldHeld && days>0;
+    shieldEl.classList.toggle('hidden',!showShield);
+    if(showShield) shieldEl.textContent=protectedGap?'🛡 Streak Shield active for today':'🛡 Streak Shield ready (protects 1 missed day)';
+  }
+  const primary=$('playDailyPrimary');
+  const shareBtn=$('shareDailyHome');
+  const replayBtn=$('replayDailyHome');
+  const showShareTrophy=done && !!savedDaily && loadedFullBank;
+  if(primary){
+    primary.classList.toggle('hidden',showShareTrophy);
+    primary.textContent=!loadedFullBank?'Puzzle bank unavailable':done?'Revisit today’s challenge →':'Play today’s challenge →';
+    primary.disabled=!loadedFullBank;
+  }
+  if(shareBtn) shareBtn.classList.toggle('hidden',!showShareTrophy);
+  if(replayBtn){
+    replayBtn.classList.toggle('hidden',!showShareTrophy);
+    replayBtn.disabled=!loadedFullBank;
+  }
+  const archiveBtn=$('archiveBtn');
+  if(archiveBtn) archiveBtn.disabled=!loadedFullBank;
   renderFinishes();
 }
 
@@ -494,12 +622,14 @@ function renderResultDetails({perfect,newBest,newAchievements,correctCount,newFi
   }
   detail.innerHTML+='<div class="resultBreakdown">Word points '+breakdown.base.toLocaleString()+' &nbsp;·&nbsp; Streak bonus '+breakdown.streak.toLocaleString()+(breakdown.clutch?' &nbsp;·&nbsp; Just-in-time bonus '+breakdown.clutch.toLocaleString():'')+'</div>';
   if(res.length && mode!=='tutorial'){
+    const showRowDiff=currentDiff==='mix';
     const recap=document.createElement('details');recap.className='wordRecap';
     recap.innerHTML='<summary>Review all '+res.length+' '+(res.length===1?'word':'words')+'</summary><ol class="recapList">'+res.map(r=>{
       const status=r.correct?(r.hinted?'Hint':'Solved'):'Revealed';
       const cls=r.correct?(r.hinted?'hinted':'good'):'bad';
       const timeText=mode==='chill'?'':(r.ms/1000).toFixed(1)+'s';
-      return `<li class="recapRow ${cls}"><span class="recapPair">${escapeHtml(r.short)} <i>→</i> <b>${formatAddedWord(r.short,r.long,r.xs)}</b></span><small>${timeText?timeText+' · ':''}${status}</small></li>`;
+      const diffBadge=(showRowDiff&&r.diff)?`<span class="recapDiff ${escapeHtml(r.diff)}">${escapeHtml(prettyDiffLabel(r.diff))}</span>`:'';
+      return `<li class="recapRow ${cls}"><span class="recapPair">${escapeHtml(r.short)} <i>→</i> <b>${formatAddedWord(r.short,r.long,r.xs)}</b>${diffBadge}</span><small>${timeText?timeText+' · ':''}${status}</small></li>`;
     }).join('')+'</ol>';
     detail.appendChild(recap);
   }
@@ -813,6 +943,13 @@ function ydayLondon(){
     return fmt.format(d);
   }catch{return d.toISOString().slice(0,10)}
 }
+function twoDaysAgoLondon(){
+  const d=new Date(); d.setDate(d.getDate()-2);
+  try{
+    const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
+    return fmt.format(d);
+  }catch{return d.toISOString().slice(0,10)}
+}
 
 function xmur3(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=(h<<13)|(h>>>19);}return function(){h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return (h^=h>>>16)>>>0;};}
 function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
@@ -914,6 +1051,9 @@ function updatePlayTip(){
   tip.classList.toggle('hidden', !inRun || nexting || aw!==0);
 }
 
+function streakBonusPct(n){ return n>=2 ? Math.min(100, (n-1)*10) : 0; }
+function streakMultiplier(n){ return 1 + streakBonusPct(n)/100; }
+
 function updateStreakMarker(bump=false){
   const meter=$('streakMeter');
   if(!meter) return;
@@ -921,9 +1061,10 @@ function updateStreakMarker(bump=false){
   meter.classList.toggle('hidden', !active);
   meter.classList.toggle('streakHot', streak >= 5);
   if(!active) return;
+  const bonusPct = streakBonusPct(streak);
   const compact = document.body.classList.contains('game-active') && window.matchMedia && window.matchMedia('(max-width: 520px)').matches;
-  set('streakCount', compact ? `${streak}` : `${streak} correct`);
-  set('streakBonus', `+${Math.round(streak * 10)}%`);
+  set('streakCount', compact ? `🔥 ${streak}` : `🔥 ${streak} in a row`);
+  set('streakBonus', `+${bonusPct}%`);
   const dots=$('streakDots');
   if(dots){
     dots.innerHTML='';
@@ -1014,7 +1155,8 @@ function updateStreakMarker(bump=false){
 
   function diffPool(diff){
     let pool = all;
-    if(diff && diff!=='mix') pool = all.filter(p=>p.d===diff);
+    if(diff==='expert') pool = all.filter(p=>p.d==='medium'||p.d==='hard');
+    else if(diff && diff!=='mix') pool = all.filter(p=>p.d===diff);
     if(pool.length<10) pool = all;
     return pool;
   }
@@ -1107,6 +1249,7 @@ const ACHIEVEMENTS=[
   {id:'streak_five',name:'On A Roll',desc:'Solve 5 consecutive puzzles without a hint.'},
   {id:'daily_three',name:'Daily Habit',desc:'Build a 3-day Daily streak.'},
   {id:'hard_perfect',name:'Hard Mode Hero',desc:'Complete a perfect Hard run.'},
+  {id:'expert_perfect',name:'Expert Eye',desc:'Complete a perfect 10-puzzle Expert run.'},
   {id:'sudden_ten',name:'Still Standing',desc:'Solve 10 puzzles in Sudden Death.'}
 ];
 
@@ -1126,7 +1269,8 @@ function unlockAchievements(context){
     perfect_ten:context.perfect,
     streak_five:(context.bestStreak||0)>=5 || (st.longestSolveStreak||0)>=5,
     daily_three:(st.dailyStreak||0)>=3,
-    hard_perfect:context.perfect && context.diff==='hard',
+    hard_perfect:context.perfect && (context.diff==='hard'||context.diff==='expert'),
+    expert_perfect:context.perfect && context.diff==='expert',
     sudden_ten:context.mode==='sudden' && context.correctCount>=10
   };
   const unlocked=[];
@@ -1193,11 +1337,25 @@ function addHistory(entry){
     const st=getStats();
     const today=todayLondon();
     const yday=ydayLondon();
+    const twoAgo=twoDaysAgoLondon();
 
-    if(st.lastDailyDate===today) return {streak:st.dailyStreak||1, milestone:false};
+    if(st.lastDailyDate===today) return {streak:st.dailyStreak||1, milestone:false, shieldUsed:false, shieldEarned:false};
 
     let newStreak=1;
-    if(st.lastDailyDate===yday) newStreak=(st.dailyStreak||0)+1;
+    let shieldUsed=false;
+    if(st.lastDailyDate===yday){
+      newStreak=(st.dailyStreak||0)+1;
+    }else if(st.lastDailyDate===twoAgo && (st.streakShield||0)>=1){
+      newStreak=(st.dailyStreak||0)+1;
+      st.streakShield=0;
+      shieldUsed=true;
+    }
+
+    let shieldEarned=false;
+    if(newStreak>0 && newStreak%7===0 && !(st.streakShield>=1)){
+      st.streakShield=1;
+      shieldEarned=true;
+    }
 
     st.dailyStreak=newStreak;
     st.dailyLongestStreak=Math.max(st.dailyLongestStreak||0, newStreak);
@@ -1205,7 +1363,7 @@ function addHistory(entry){
     setStats(st);
 
     const milestones=[3,7,14,30,50,100];
-    return {streak:newStreak, milestone:milestones.includes(newStreak)};
+    return {streak:newStreak, milestone:milestones.includes(newStreak), shieldUsed, shieldEarned};
   }
 
   function dailyDoneKey(diff){ return `${todayLondon()}|${diff}`; }
@@ -1222,7 +1380,32 @@ function prettyDiffLabel(diff){
   if(diff === 'easy') return 'Easy';
   if(diff === 'medium') return 'Medium';
   if(diff === 'hard') return 'Hard';
+  if(diff === 'expert') return 'Expert';
   return 'Mixed';
+}
+
+const LSK_SKIP_INTRO='aol_skip_intro_v1';
+const LSK_MODE_DIFF='aol_mode_diff_v1';
+let briefMode='run';
+
+function getSavedMap(key){
+  try{const raw=store.get(key);const o=raw?JSON.parse(raw):{};return o&&typeof o==='object'?o:{};}catch{return {};}
+}
+function saveMapValue(key,prop,value){
+  const o=getSavedMap(key);o[prop]=value;store.set(key,JSON.stringify(o));
+}
+function getModeDifficulty(which){
+  const saved=getSavedMap(LSK_MODE_DIFF)[which];
+  return ['mix','easy','medium','hard','expert'].includes(saved)?saved:'mix';
+}
+function isIntroSkipped(which){ return !!getSavedMap(LSK_SKIP_INTRO)[which]; }
+
+function diffDescription(diff){
+  if(diff==='easy') return 'Everyday 1-letter additions to settle into a rhythm.';
+  if(diff==='medium') return 'Trickier 1–2 letter transformations.';
+  if(diff==='hard') return 'Tougher 2–3 letter leaps and sharper twists.';
+  if(diff==='expert') return 'Hides where the + letters go. Type the full second word.';
+  return 'Ramps gently from Easy to Hard — the classic balanced mix.';
 }
 
 function selectedDifficulty(){
@@ -1231,90 +1414,119 @@ function selectedDifficulty(){
 }
 
 function setDifficulty(diff){
-  const next=['easy','medium','hard','mix'].includes(diff) ? diff : 'mix';
+  const next=['easy','medium','hard','mix','expert'].includes(diff) ? diff : 'mix';
   document.querySelectorAll('#diffButtons [data-diff]').forEach(btn=>{
     const on=btn.dataset.diff===next;
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  const dd=$('briefDiffDesc');
+  if(dd) dd.textContent=diffDescription(next);
+  if(briefMode) saveMapValue(LSK_MODE_DIFF,briefMode,next);
   updateModeUI();
 }
 
 function modeInfo(which){
-  if(which==='chill') return {title:'Chill',button:'Play Chill →',text:'Ten puzzles. No timer. Unlimited hints. Earn tile finishes at your own pace.'};
-  if(which==='rush') return {title:'60s Rush',button:'Start the rush →',text:'Sixty seconds on the clock. Every clean solve adds 4 seconds. Chain as many as you can.'};
-  if(which==='daily') return {
-    title:'Daily',
-    button:'Play today’s puzzle →',
-    text:'Ten puzzles, 60 seconds each. The exact same set for everyone on your difficulty.'
-  };
-  if(which==='sudden') return {
-    title:'Sudden Death',
-    button:'Take the challenge →',
-    text:'Fifteen seconds per puzzle. One miss ends the run. How long can you keep the words coming?'
-  };
-  return {
-    title:'Classic',
-    button:'Play Classic →',
-    text:'Ten puzzles, 60 seconds each. A gentle start, a few surprises, and a satisfying finish.'
-  };
+  if(which==='chill') return {title:'Chill',button:'Play Chill →',text:'Ten puzzles with no timer and unlimited hints. Earn tile finishes at your own pace.',pills:['10 puzzles','No clock','Unlimited hints']};
+  if(which==='rush') return {title:'60s Rush',button:'Start 60s Rush →',text:'Sixty seconds on one shared clock. Clean solves add +4 seconds; hints keep you moving without the time bonus.',pills:['60s clock','+4s clean solve','1 hint']};
+  if(which==='daily') return {title:'Daily',button:'Play today’s challenge →',text:'Ten progressive puzzles. The exact same set for everyone today.',pills:['10 puzzles','60s each','Universal set']};
+  if(which==='sudden') return {title:'Sudden Death',button:'Start Sudden Death →',text:'Fifteen seconds per puzzle and one life. One miss ends the run — how far can you go?',pills:['15s per puzzle','One life','1 hint']};
+  return {title:'Classic',button:'Play Classic →',text:'Ten fresh puzzles with 60 seconds each. Build streaks for up to +90% bonus points.',pills:['10 puzzles','60s each','Streak bonus']};
+}
+
+function briefVisualMarkup(which){
+  if(which==='rush'){
+    return `<div class="bvRush"><div class="bvRushTop"><span class="bvClock">60s CLOCK</span><span class="bvPlusFour">+4s</span></div><div class="bvTrack"><span class="bvFill rushFill"></span></div><div class="bvSub">Solve cleanly to refill the clock</div></div>`;
+  }
+  if(which==='chill'){
+    return `<div class="bvChill"><div class="bvChillTiles"><span>C</span><span>A</span><span>L</span><span>M</span></div><div class="bvInfinity"><b>∞</b><small>No timer · Free hints</small></div></div>`;
+  }
+  if(which==='sudden'){
+    return `<div class="bvSudden"><div class="bvSuddenTop"><span class="bvLife"><i></i>1 life</span><span class="bvTimer15">15s</span></div><div class="bvTrack"><span class="bvFill suddenFill"></span></div><div class="bvSub">One miss ends the run</div></div>`;
+  }
+  return `<div class="bvClassic"><div class="bvPips">${Array.from({length:10},(_,i)=>`<span style="--i:${i}">+</span>`).join('')}</div><div class="bvClassicRow"><span class="bvStreakChip">🔥 Streak +10% → +90%</span><span class="bvTimer60">60s / puzzle</span></div></div>`;
+}
+
+function openModeBrief(which){
+  briefMode=which;
+  const info=modeInfo(which);
+  const diff=getModeDifficulty(which);
+  set('briefEyebrow','BEFORE YOU PLAY');
+  set('briefTitle',info.title);
+  set('briefDesc',info.text);
+  const vis=$('briefVisual');
+  if(vis){
+    vis.dataset.visual=which;
+    vis.innerHTML=briefVisualMarkup(which);
+  }
+  const pills=$('briefPills');
+  if(pills) pills.innerHTML=info.pills.map(p=>`<span>${escapeHtml(p)}</span>`).join('');
+  setDifficulty(diff);
+  const skip=$('skipModeIntro');
+  if(skip) skip.checked=isIntroSkipped(which);
+  set('launchBriefMode',info.button);
+  showDialog($('modeBriefModal'),'#launchBriefMode');
+}
+
+function renderModeCardBadges(){
+  for(const m of ['run','rush','chill','sudden']){
+    const diff=getModeDifficulty(m);
+    const skipped=isIntroSkipped(m);
+    const meta=document.querySelector(`.modeCardMeta[data-meta="${m}"]`);
+    const gear=document.querySelector(`.modeGear[data-gear="${m}"]`);
+    if(meta){
+      meta.textContent=prettyDiffLabel(diff);
+      meta.dataset.diff=diff;
+    }
+    if(gear) gear.classList.toggle('hidden',!skipped);
+  }
 }
 
 function updateModeUI(){
-  const select=$('modeSelect');
-  const desc=$('modeDesc');
-  const start=$('startSelected');
-  const which=select ? select.value : 'run';
-  const info=modeInfo(which);
-  if(desc) desc.innerHTML=`<b>${escapeHtml(info.title)}</b> ${escapeHtml(info.text)}`;
-  if(start) start.textContent=info.button;
-  document.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===which)));
+  renderModeCardBadges();
   refreshRitual();
   updateDailyUI();
 }
 
 function updateDailyUI(){
-  const diff = selectedDifficulty();
-  const diffLabel = prettyDiffLabel(diff);
-  const done = isDailyDone(diff);
+  const done = isDailyDone('mix');
   const status = $('dailyStatus');
   const bankStatus = $('bankStatus');
-  const startBtn = $('startSelected');
-  const selectedMode = $('modeSelect') ? $('modeSelect').value : 'run';
+  const bankText = $('bankStatusText');
+  const fallback = !loadedFullBank && all.length <= FALLBACK.length;
 
   if(bankStatus){
-    const fallback = !loadedFullBank && all.length <= FALLBACK.length;
     bankStatus.classList.toggle('hidden', !fallback);
-    bankStatus.textContent = fallback ? 'Puzzle bank not loaded. Start the local server from the Run folder instead of opening the file directly.' : '';
+    if(bankText){
+      const isLocalFile = typeof location!=='undefined' && location.protocol==='file:';
+      bankText.textContent = fallback
+        ? (isLocalFile
+          ? 'Open Add One through a web server to load the full puzzle bank.'
+          : 'Couldn’t load the puzzle bank. Check your connection and try again.')
+        : '';
+    }
   }
+
+  const primary = $('playDailyPrimary');
+  if(primary){
+    primary.disabled = !loadedFullBank;
+    primary.textContent = !loadedFullBank ? 'Puzzle bank unavailable' : done ? 'Revisit today’s challenge →' : 'Play today’s challenge →';
+  }
+  const archiveBtn = $('archiveBtn');
+  if(archiveBtn) archiveBtn.disabled = !loadedFullBank;
 
   if(!status) return;
   status.classList.remove('hidden','ready','done');
-  document.querySelectorAll('#diffButtons [data-diff]').forEach(btn=>{
-    btn.classList.toggle('diff-done', selectedMode==='daily' && isDailyDone(btn.dataset.diff));
-  });
-
-  if(selectedMode!=='daily'){
-    status.classList.add('hidden');
-    status.textContent = '';
-    status.removeAttribute('title');
-    status.removeAttribute('aria-label');
-    if(startBtn) startBtn.classList.remove('dailyPulse');
-    return;
-  }
-
   if(done){
     status.classList.add('done');
     status.textContent = 'Done';
-    status.title = `Daily complete - ${diffLabel}.`;
+    status.title = 'Today’s Daily complete.';
     status.setAttribute('aria-label', status.title);
-    if(startBtn) { startBtn.classList.remove('dailyPulse'); startBtn.textContent='Revisit today’s puzzle →'; }
   }else{
     status.classList.add('ready');
     status.textContent = 'Daily';
-    status.title = `Daily ready - ${diffLabel}.`;
+    status.title = 'Today’s Daily ready.';
     status.setAttribute('aria-label', status.title);
-    if(startBtn) startBtn.classList.add('dailyPulse');
   }
 }
   // -------------------- Game state --------------------
@@ -1325,6 +1537,8 @@ let currentDiff='mix';
 let runDate='',selectedChallenge=null;
 let runStartMs=0;
 let rushBonusMs=0;
+let runRecordTarget=0;
+let recordBeatenThisRun=false;
 let manualPaused=false;
 let pausedAt=0;
 let pausedTotalMs=0;
@@ -1473,6 +1687,9 @@ function tick(){
     lastStampedPuzzle=latest;
   }
 
+  function isExpert(){ return currentDiff==='expert'; }
+  function wordTwoPluses(pz){ return (isExpert() && !nexting) ? null : (pz.xs||pz.x); }
+
   function tiles(el,len,arr,plus=null,word=0){
     const pluses=Array.isArray(plus)?plus:(plus==null?[]:[plus]);
     if(el.children.length!==len){
@@ -1482,16 +1699,18 @@ function tick(){
         d.dataset.index=i;
         d.onclick=()=>{
           if(!inRun||nexting) return;
-          if(wordOneLocked && (word===0 || !run[idx].xs.includes(Number(d.dataset.index)))) return;
+          const lockedSlots=wordOneLocked && !isExpert();
+          if(wordOneLocked && word===0) return;
+          if(lockedSlots && !run[idx].xs.includes(Number(d.dataset.index))) return;
           aw=word;
           const target=(word===0)?sChars:lChars;
           const editIndex=Number(d.dataset.index);
           for(let j=editIndex;j<target.length;j++){
-            if(!wordOneLocked || word===0 || run[idx].xs.includes(j)) target[j]='';
+            if(!lockedSlots || word===0 || run[idx].xs.includes(j)) target[j]='';
           }
           const pz=run[idx];
           tiles($('t1'),pz.sl,sChars,null,0);
-          tiles($('t2'),pz.ll,lChars,pz.xs||pz.x,1);
+          tiles($('t2'),pz.ll,lChars,wordTwoPluses(pz),1);
           fb(word===0?'Editing Word 1.':'Editing Word 2.');
           requestAnimationFrame(highlight);
         };
@@ -1521,8 +1740,9 @@ function tick(){
     if(!canEdit) return;
     if(aw===0) t1[Math.min(sChars.filter(Boolean).length,pz.sl-1)]?.classList.add('active');
     else {
-      const blank=lChars.findIndex((ch,i)=>!ch && (!wordOneLocked || pz.xs.includes(i)));
-      t2[blank<0?(wordOneLocked?pz.xs.at(-1):pz.ll-1):blank]?.classList.add('active');
+      const lockedSlots=wordOneLocked && !isExpert();
+      const blank=lChars.findIndex((ch,i)=>!ch && (!lockedSlots || pz.xs.includes(i)));
+      t2[blank<0?(lockedSlots?pz.xs.at(-1):pz.ll-1):blank]?.classList.add('active');
     }
   }
 
@@ -1613,15 +1833,17 @@ function tick(){
     if(wordOneLocked) return;
     wordOneLocked=true;
     $('game').dataset.stage='transform';
-    carryWordOne(pz);
-    slide();
+    if(!isExpert()){
+      carryWordOne(pz);
+      slide();
+    }
     $('row1').classList.add('row-locked');
-    hints('Locked','Add '+pz.adds+' '+(pz.adds===1?'letter':'letters'));
+    hints('Locked',isExpert()?'Type full Word 2':'Add '+pz.adds+' '+(pz.adds===1?'letter':'letters'));
     pulseRail();
     sfx('word1');
     aw=1;
     updatePlayTip();
-    fb('Word 1 locked. Fill the + slots.','good');
+    fb(isExpert()?'Word 1 locked. Work out where the new letters fit.':'Word 1 locked. Fill the + slots.','good');
     requestAnimationFrame(highlight);
   }
 
@@ -1700,6 +1922,7 @@ function clearRewards(){
   soundEngine?.stop({group:'interaction',fade:.012});
   $('solveGain').classList.add('hidden');
   $('solveBadge')?.classList.add('hidden');
+  const sb=$('solveBreakdown');if(sb){sb.textContent='';sb.classList.add('hidden');}
   rewardTimers.forEach(clearTimeout); rewardTimers=[];
   document.querySelectorAll('.transfer-source').forEach(el=>el.classList.remove('transfer-source'));
   $('game').classList.remove('reward','milestone-solve');
@@ -1718,7 +1941,7 @@ function showSolveBadge(text,tone='accent'){
   el.classList.remove('hidden');
   motion.animate(el,[{opacity:0,transform:'translateY(6px) scale(.9)'},{opacity:1,transform:'translateY(0) scale(1)',offset:.25},{opacity:1,transform:'translateY(0) scale(1)',offset:.82},{opacity:0,transform:'translateY(-3px) scale(.97)'}],{duration:1100,easing:'ease-out'},'badge',()=>el.classList.add('hidden'));
 }
-function celebrate(got,streakMult=1,clutch=false,autoCompleted=false,fast=false,ms=0,timeBonus=false){
+function celebrate(got,streakMult=1,clutch=false,autoCompleted=false,fast=false,ms=0,timeBonus=false,basePts=got,streakBonus=0,newRecord=false){
   const milestone=streak===3||streak===5||streak===10||(streak>10&&streak%10===0);
   canAdvanceAt=0;
   if(!autoCompleted&&!wordOneLocked)slide();
@@ -1728,19 +1951,31 @@ function celebrate(got,streakMult=1,clutch=false,autoCompleted=false,fast=false,
   $('game').dataset.stage='solved';$('game').classList.toggle('milestone-solve',milestone);
   rewardAfter(celebrateWordTwo,wait);
   rewardAfter(()=>sfx('stamp'),wait+MOTION.stamp);
-  rewardAfter(()=>haptic(milestone?[12,30,16]:10),wait+MOTION.stamp);
-  rewardAfter(()=>scorePop('+'+got),wait+MOTION.score);
+  rewardAfter(()=>haptic(milestone||newRecord?[12,30,16]:10),wait+MOTION.stamp);
+  rewardAfter(()=>scorePop('+'+got.toLocaleString()),wait+MOTION.score);
   rewardAfter(()=>{updateStreakMarker(true);if(milestone)replayClass($('streakMeter'),streak>=5?'streak-flourish':'streak-rise',800);},wait+MOTION.stamp);
-  const badge=autoCompleted?{text:'JUMPED AHEAD!',tone:'accent'}:clutch?{text:'CLUTCH +150',tone:'warm'}:timeBonus?{text:'+4s BONUS',tone:'good'}:(!isUntimed()&&!usedHintThisPuzzle&&ms>0&&ms<5000)?{text:'FLASH · '+(ms/1000).toFixed(1)+'s',tone:'good'}:milestone?{text:'STREAK ×'+streak,tone:'accent'}:null;
+  const solvedCount=res.filter(r=>r.correct).length;
+  const badge=newRecord?{text:'NEW RECORD! · '+solvedCount+' SOLVED',tone:'warm'}:autoCompleted?{text:'JUMPED AHEAD!',tone:'accent'}:clutch?{text:'CLUTCH +150',tone:'warm'}:timeBonus?{text:'+4s BONUS',tone:'good'}:(!isUntimed()&&!usedHintThisPuzzle&&ms>0&&ms<5000)?{text:'FLASH · '+(ms/1000).toFixed(1)+'s',tone:'good'}:milestone?{text:'STREAK ×'+streak,tone:'accent'}:null;
   if(badge) rewardAfter(()=>showSolveBadge(badge.text,badge.tone),wait+80);
   const cue=usedHintThisPuzzle?'hinted':streak===3?'streak3':streak>=5&&milestone?'streak5':'solve';
   sfx(cue,{delay:wait/1000,streak});
+  if(newRecord) sfx('best',{delay:(wait+160)/1000});
   if(timeBonus){
     sfx('timeBonus',{delay:(wait+120)/1000});
     replayClass($('time'),'time-bonus',600);
   }
-  const detail=autoCompleted?'Word 2 first — sharp!':clutch?'Just in time.':timeBonus?'+4 seconds on the clock.':fast?'Quick solve.':streak>=3?'You’re finding your flow.':'Solved.';
+  const bonusPct=streakBonusPct(streak);
+  const detail=newRecord?'New personal best — keep going!':(!usedHintThisPuzzle && streak>=2)?`🔥 ${streak} in a row · +${bonusPct}% points`:autoCompleted?'Word 2 first — sharp!':clutch?'Just in time.':timeBonus?'+4 seconds on the clock.':fast?'Quick solve.':'Solved.';
   fb(detail,'good');
+  const sb=$('solveBreakdown');
+  if(sb){
+    const parts=[`${basePts.toLocaleString()} pts`];
+    if(streakBonus>0) parts.push(`+${streakBonus.toLocaleString()} streak bonus`);
+    if(clutch) parts.push('+150 clutch');
+    if(usedHintThisPuzzle) parts.push('hint used · streak reset');
+    sb.textContent=parts.join(' ');
+    sb.classList.remove('hidden');
+  }
 }
 
   const pts=ms=>isUntimed()?BASE:mode==='rush'?Math.round(BASE*Math.max(.25,1-Math.min(30000,ms)/30000)):Math.round(BASE*Math.max(0,1-Math.min(roundLimit(),ms)/roundLimit()));
@@ -1770,6 +2005,10 @@ function celebrate(got,streakMult=1,clutch=false,autoCompleted=false,fast=false,
 
   function setPuzzle(i){
     clearRewards();
+    if(mode==='rush' && pausedAt){
+      runPausedTotalMs+=Date.now()-pausedAt;
+      pausedAt=0;
+    }
     wordOneLocked=false;
     $('game').dataset.stage='find';
     idx=i;
@@ -1792,7 +2031,14 @@ $('row2').classList.remove('row-locked');
 $('transformRail')?.classList.remove('hot');
 set('cl1',pz.c1);
 set('cl2',pz.c2);
-set('puzzleMeta', 'Add '+pz.adds+' '+(pz.adds===1?'letter':'letters'));
+const addText='Add '+pz.adds+' '+(pz.adds===1?'letter':'letters');
+const metaEl=$('puzzleMeta');
+if(metaEl){
+  metaEl.dataset.pdiff=(currentDiff==='mix'||isExpert())?pz.d:'';
+  if(isExpert()) metaEl.textContent='Expert · '+addText+' · positions hidden';
+  else if(currentDiff==='mix') metaEl.textContent=prettyDiffLabel(pz.d)+' · '+addText;
+  else metaEl.textContent=addText;
+}
 
     sChars=Array(pz.sl).fill('');
     lChars=Array(pz.ll).fill('');
@@ -1802,7 +2048,7 @@ set('puzzleMeta', 'Add '+pz.adds+' '+(pz.adds===1?'letter':'letters'));
     $('t2').innerHTML='';
     fitTiles(pz);
     tiles($('t1'),pz.sl,sChars,null,0);
-    tiles($('t2'),pz.ll,lChars,pz.xs||pz.x,1);
+    tiles($('t2'),pz.ll,lChars,wordTwoPluses(pz),1);
     clearTileEffects();
 
     const gc=$('game');
@@ -1871,7 +2117,7 @@ function useHint(){
   }
 
   tiles($('t1'),pz.sl,sChars,null,0);
-  tiles($('t2'),pz.ll,lChars,pz.xs||pz.x,1);
+  tiles($('t2'),pz.ll,lChars,wordTwoPluses(pz),1);
   const cell=(pickHint.word===1 ? $('t1') : $('t2')).children[pickHint.index];
   if(cell){cell.classList.remove('pop','ping'); void cell.offsetWidth; cell.classList.add('pop','ping');}
   if(pickHint.added) pulseRail();
@@ -1880,7 +2126,7 @@ function useHint(){
   requestAnimationFrame(highlight);
 
   const costText=mode==='chill'?'Free hint. Take your time.':firstHint ? 'Bonus removed.' : `1 hint spent. ${hintsLeft} left.`;
-  const targetText=pickHint.word===1 ? `Word 1 letter ${pickHint.index+1} is ${pickHint.letter}.` : `Added letter ${pickHint.index+1} is ${pickHint.letter}.`;
+  const targetText=pickHint.word===1 ? `Word 1 letter ${pickHint.index+1} is ${pickHint.letter}.` : (isExpert()?`New letter at position ${pickHint.index+1} is ${pickHint.letter}.`:`Added letter ${pickHint.index+1} is ${pickHint.letter}.`);
   sfx('hint');
   fb(`Hint: ${targetText} ${costText}`,'warn');
   autoSolveWordTwo();
@@ -2023,8 +2269,10 @@ function ensureSuddenBuffer(){
     const pz=run[idx];
     if(!pz||nexting) return;
 
-    if(mode!=='rush' || timedOut) stop();
     const ms=elapsedPuzzleMs();
+    const timeLeft=leftMs();
+    stop();
+    if(mode==='rush' && !timedOut && !pausedAt) pausedAt=Date.now();
 
     const complete=!sChars.some(c=>!c)&&!lChars.some(c=>!c);
     const correct=!timedOut&&!giveUp&&!failed&&complete&&sChars.join('')===pz.s&&lChars.join('')===pz.l;
@@ -2034,29 +2282,34 @@ $('row1').classList.remove('row-locked');
 $('row2').classList.remove('row-locked');
 
 let got = 0;
+let basePts = 0;
+let streakBonus = 0;
 let mult = 1;
 let clutch = false;
 let fast = false;
 let timeBonus = false;
+let newRecord = false;
 
 if(correct){
-  const timeLeft = leftMs();
   clutch = !isUntimed() && timeLeft < 5000;
   fast = !isUntimed() && (mode==='rush' ? ms < 5000 : timeLeft > roundLimit() * .72);
+  basePts = pts(ms);
 
   if(usedHintThisPuzzle){
     streak = 0;
     mult = 1;
-    got = pts(ms);
+    got = basePts;
   }else{
     streak++;
     runBestStreak=Math.max(runBestStreak,streak);
-    mult = 1 + (streak * 0.1);
-    got = Math.round(pts(ms) * mult);
+    mult = streakMultiplier(streak);
+    got = Math.round(basePts * mult);
+    streakBonus = Math.max(0, got - basePts);
     if(mode==='rush'){
       rushBonusMs += RUSH_BONUS_MS;
       timeBonus = true;
-      tick();
+      set('time', String(Math.ceil(leftMs()/1000)));
+      $('time').classList.toggle('timer-danger', leftMs()<=10000);
     }
   }
 
@@ -2070,7 +2323,14 @@ const prevTotal = total;
 total += got;
 recordPuzzlePerformance(pz,{correct,ms,giveUp,timedOut});
 
-res.push({correct,points:got,ms,short:pz.s,long:pz.l,xs:pz.xs?pz.xs.slice():[],adds:pz.adds,hinted:usedHintThisPuzzle,mult,clutch});
+res.push({correct,points:got,ms,short:pz.s,long:pz.l,xs:pz.xs?pz.xs.slice():[],adds:pz.adds,diff:pz.d,hinted:usedHintThisPuzzle,mult,clutch});
+if(correct && (mode==='rush'||mode==='sudden') && runRecordTarget>0 && !recordBeatenThisRun){
+  const solvedSoFar=res.filter(r=>r.correct).length;
+  if(solvedSoFar>runRecordTarget){
+    recordBeatenThisRun=true;
+    newRecord=true;
+  }
+}
 statsHeader(got > 0, prevTotal);
 renderProg();
 
@@ -2082,7 +2342,7 @@ updatePlayTip();
 requestAnimationFrame(highlight);
 
 if(correct){
-  celebrate(got, mult, clutch, autoCompleted, fast, ms, timeBonus);
+  celebrate(got, mult, clutch, autoCompleted, fast, ms, timeBonus, basePts, streakBonus, newRecord);
       if(mode==='sudden' || mode==='rush'){
         rewardAfter(()=>{ if(inRun) nextWord(); }, mode==='rush' ? 520 : 800);
         return;
@@ -2198,12 +2458,29 @@ function hideDialog(dialog){
 
     const perfect=mode!=='sudden' && mode!=='rush' && res.length===10 && correctCount===10;
     st.perfectRuns=milestonesBefore.perfect+(perfect?1:0);
-    st.hardPerfectRuns=milestonesBefore.hardPerfect+(perfect && currentDiff==='hard'?1:0);
+    st.hardPerfectRuns=milestonesBefore.hardPerfect+(perfect && (currentDiff==='hard'||currentDiff==='expert')?1:0);
+    if(currentDiff==='expert'){
+      st.totalExpertSolved=(st.totalExpertSolved||0)+correctCount;
+      st.expertPerfectRuns=milestonesBefore.expertPerfect+(perfect?1:0);
+    }
     st.cleanPerfectRuns=(st.cleanPerfectRuns||0)+(perfect && res.every(r=>!r.hinted)?1:0);
     st.fastSolves=(st.fastSolves||0)+(mode==='chill'?[]:res).filter(r=>r.correct && !r.hinted && r.ms<5000).length;
     st.longestSolveStreak=Math.max(st.longestSolveStreak||0,runBestStreak||0);
+    for(const r of res){
+      if(!r.correct || !r.short || !r.long) continue;
+      if(mode!=='chill' && !r.hinted && r.ms>0 && (!st.fastestSolve || r.ms<st.fastestSolve.ms)){
+        st.fastestSolve={s:r.short,l:r.long,ms:Math.round(r.ms)};
+      }
+      const leapRank=(r.adds||1)*100 + r.long.length*5 + (r.hinted?-50:0);
+      const bestRank=st.toughestSolve?((st.toughestSolve.adds||1)*100 + st.toughestSolve.l.length*5):0;
+      if(!r.hinted && leapRank>bestRank){
+        st.toughestSolve={s:r.short,l:r.long,adds:r.adds||1,ms:Math.round(r.ms||0)};
+      }
+    }
     setStats(st);
   }
+
+let dailyHandoffAction='run';
 
 function openEndModal(){
   $('modal').classList.remove('perfectResult');
@@ -2216,18 +2493,27 @@ function openEndModal(){
   const datedRun=mode==='daily'||mode==='archive';
   $('submitScoreBtn')?.classList.toggle('hidden',tutorialRun);
   $('copy')?.classList.toggle('hidden',tutorialRun);
+  const previousStats=getStats();
+  const metricsBefore=AddOneFinishes.metrics(previousStats,getAchievements(),getHistory());
+  const correctCount=res.filter(r=>r.correct).length;
+  const perfect = mode!=='sudden' && mode!=='rush' && mode!=='tutorial' && res.length===10 && correctCount===10;
+  dailyHandoffAction='run';
+  let dailyHandoffLabel='Play Classic';
+  if(mode==='daily'){
+    if(perfect && !(previousStats.totalExpertSolved>0)){
+      dailyHandoffAction='expert';dailyHandoffLabel='Try Expert →';
+    }else if(!(previousStats.rushPlayed>0)){
+      dailyHandoffAction='rush';dailyHandoffLabel='Try 60s Rush →';
+    }
+  }
   const againBtn=$('again'), copyBtn=$('copy');
   if(againBtn){
-    againBtn.textContent=tutorialRun?'Practise again':mode==='daily'?'Play Classic':mode==='archive'?'Another day':'Play again';
+    againBtn.textContent=tutorialRun?'Practise again':mode==='daily'?dailyHandoffLabel:mode==='archive'?'Another day':'Play again';
     againBtn.className=datedRun?'ghost':'primary heroAction';
   }
   if(copyBtn){
     copyBtn.className=datedRun?'primary heroAction':'ghost';
   }
-  const previousStats=getStats();
-  const metricsBefore=AddOneFinishes.metrics(previousStats,getAchievements(),getHistory());
-  const correctCount=res.filter(r=>r.correct).length;
-  const perfect = mode!=='sudden' && mode!=='rush' && mode!=='tutorial' && res.length===10 && correctCount===10;
   const newBest =
     (mode==='chill' && total > (previousStats.bestChillScore||0)) ||
     (mode==='run' && total > (previousStats.bestRunScore||0)) ||
@@ -2237,11 +2523,17 @@ function openEndModal(){
 
   const finishesBefore=earnedFinishes();
   if(mode!=='tutorial') recordStatsOnEnd();
-  let dailyOutcome={streak:0,milestone:false};
+  let dailyOutcome={streak:0,milestone:false,shieldUsed:false,shieldEarned:false};
   if(mode==='daily'){
     markDailyDone(currentDiff,res.length,runDate);
+    if(runDate===todayLondon()){
+      store.set(LSK_DAILY_LAST,JSON.stringify({
+        date:runDate,score:total,solved:correctCount,total:res.length,durationMs:runDurationMs(),
+        results:res.map(r=>({correct:r.correct,hinted:r.hinted}))
+      }));
+      dailyOutcome=updateDailyStreak();
+    }
     updateDailyUI();
-    if(runDate===todayLondon()) dailyOutcome=updateDailyStreak();
   }
   const newAchievements=mode==='tutorial' ? [] : unlockAchievements({
     perfect,
@@ -2295,7 +2587,11 @@ function openEndModal(){
     if(newFinishes.length) showUnlockReveals(newFinishes);
     else presentResults();
 
-if(dailyOutcome.milestone){
+if(dailyOutcome.shieldUsed){
+  set('shareStatus',`🛡 Your Streak Shield saved your ${dailyOutcome.streak}-day Daily streak!`);
+}else if(dailyOutcome.shieldEarned){
+  set('shareStatus',`${dailyOutcome.streak}-day Daily streak · 🛡 Streak Shield earned!`);
+}else if(dailyOutcome.milestone){
   set('shareStatus',dailyOutcome.streak+'-day Daily streak.');
 }
   }
@@ -2391,10 +2687,15 @@ if(dailyOutcome.milestone){
       const pad=document.createElement('span');pad.className='calEmpty';grid.appendChild(pad);
     }
     const today=todayLondon();
+    let playableCount=0, completedCount=0, perfectCount=0;
     for(let day=1;day<=daysInMonth;day++){
       const iso=`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
       const info=played.get(iso);
       const valid=AddOneSocial.validDate(iso,today) && iso<today;
+      if(valid || (iso===today && info)){
+        playableCount++;
+        if(info){completedCount++;if(info.perfect)perfectCount++;}
+      }
       const btn=document.createElement('button');
       btn.type='button';
       btn.className='calDay'+(info?(info.perfect?' perfect':' done'):'')+(iso===today?' today':'');
@@ -2403,20 +2704,29 @@ if(dailyOutcome.milestone){
       btn.setAttribute('aria-label',iso+(info?(info.perfect?', perfect ten':', completed'):valid?', play archive':iso===today?', today (play from Home)':', unavailable'));
       if(valid){
         btn.onclick=()=>{
-          selectedChallenge={date:iso,diff:selectedDifficulty(),length:10,friend:null};
+          selectedChallenge={date:iso,diff:'mix',length:10,friend:null};
           displayChallenge();hideDialog(dialog);startMode('archive');
         };
       }
       grid.appendChild(btn);
     }
+    const meterText=$('archiveMeterText');
+    const meterFill=$('archiveMeterFill');
+    const pct=playableCount?Math.round(completedCount/playableCount*100):0;
+    if(meterText){
+      const monthName=new Intl.DateTimeFormat('en-GB',{month:'long',timeZone:'UTC'}).format(monthDate);
+      meterText.textContent=`${completedCount} / ${playableCount} days in ${monthName}`+(perfectCount?` · ★ ${perfectCount} perfect`:'');
+    }
+    if(meterFill) meterFill.style.width=pct+'%';
   }
 
   function openArchive(){
+    if(!loadedFullBank){updateDailyUI();return;}
     let dialog=$('archiveModal');
     if(!dialog){
       dialog=document.createElement('div');dialog.id='archiveModal';dialog.className='modal hidden';
       dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-hidden','true');dialog.setAttribute('aria-labelledby','archiveTitle');
-      dialog.innerHTML='<div class="sheet archiveSheet" tabindex="-1"><div class="row"><h2 id="archiveTitle">Another day. Another set.</h2><button id="archiveClose" class="ghost">Close</button></div><p>Tap any past day to play its ten-puzzle set. Archive play earns tile progress, separate from today’s Daily streak.</p><div class="archiveCalHeader"><button id="archivePrev" class="ghost iconBtn" aria-label="Previous month">←</button><b id="archiveMonthLabel"></b><button id="archiveNext" class="ghost iconBtn" aria-label="Next month">→</button></div><div id="archiveCalendar" class="archiveCalendar" role="grid" aria-label="Archive calendar"></div><div class="archiveLegend"><span><i class="dot done"></i>Played</span><span><i class="dot perfect"></i>Perfect 10</span></div><h3>Recent Daily results</h3><div id="archiveHistory"></div></div>';
+      dialog.innerHTML='<div class="sheet archiveSheet" tabindex="-1"><div class="row"><h2 id="archiveTitle">Another day. Another set.</h2><button id="archiveClose" class="ghost">Close</button></div><p>Tap any past day to play its ten-puzzle set. Archive play earns tile progress, separate from today’s Daily streak.</p><div class="archiveCalHeader"><button id="archivePrev" class="ghost iconBtn" aria-label="Previous month">←</button><b id="archiveMonthLabel"></b><button id="archiveNext" class="ghost iconBtn" aria-label="Next month">→</button></div><div class="archiveMeter"><div class="archiveMeterTop"><span id="archiveMeterText"></span></div><div class="finishProgress"><span id="archiveMeterFill" style="width:0%"></span></div></div><div id="archiveCalendar" class="archiveCalendar" role="grid" aria-label="Archive calendar"></div><div class="archiveLegend"><span><i class="dot done"></i>Played</span><span><i class="dot perfect"></i>Perfect 10</span></div><h3>Recent Daily results</h3><div id="archiveHistory"></div></div>';
       document.body.appendChild(dialog);
       $('archiveClose').onclick=()=>hideDialog(dialog);
       const shiftMonth=delta=>{
@@ -2522,6 +2832,40 @@ if(dailyOutcome.milestone){
   function fmtPct(a,b){ if(!b) return '—'; return `${Math.round((a/b)*100)}%`; }
   function fmtSec(ms){ if(ms==null) return '—'; return (ms/1000).toFixed(1)+'s'; }
 
+function exportProgressCode(){
+  const payload={
+    v:1,
+    stats:getStats(),
+    history:getHistory(),
+    achievements:getAchievements(),
+    finishes:earnedFinishes(),
+    equipped:store.get('aol_tile_finish')||'ivory',
+    dailyDone:getSavedMap(LSK_DAILY_DONE)
+  };
+  const json=JSON.stringify(payload);
+  const bytes=new TextEncoder().encode(json);
+  let bin='';for(const b of bytes) bin+=String.fromCharCode(b);
+  return 'ADDONE1:'+btoa(bin);
+}
+
+function importProgressCode(code){
+  const trimmed=(code||'').trim();
+  if(!trimmed.startsWith('ADDONE1:')) return {ok:false,error:'That doesn’t look like an Add One backup code.'};
+  try{
+    const bin=atob(trimmed.slice(8));
+    const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+    const data=JSON.parse(new TextDecoder().decode(bytes));
+    if(!data || data.v!==1 || typeof data.stats!=='object') return {ok:false,error:'Backup code is invalid or corrupted.'};
+    setStats(data.stats||{});
+    if(Array.isArray(data.history)) setHistory(data.history);
+    if(data.achievements && typeof data.achievements==='object') store.set(LSK_ACHIEVEMENTS,JSON.stringify(data.achievements));
+    if(data.finishes && typeof data.finishes==='object') store.set('aol_finishes_v1',JSON.stringify(data.finishes));
+    if(typeof data.equipped==='string') store.set('aol_tile_finish',data.equipped);
+    if(data.dailyDone && typeof data.dailyDone==='object') store.set(LSK_DAILY_DONE,JSON.stringify(data.dailyDone));
+    return {ok:true};
+  }catch{return {ok:false,error:'Couldn’t read that backup code. Check that you copied the full text.'};}
+}
+
 function renderStats(){
   ensureStatsModal();
   const st=getStats();
@@ -2538,7 +2882,9 @@ function renderStats(){
   const recent=history.filter(row=>row&&Object.hasOwn(modes,row.mode)&&Number.isFinite(Date.parse(row.completedAt)))
     .sort((a,b)=>Date.parse(b.completedAt)-Date.parse(a.completedAt)).slice(0,5);
   const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'});
-  const activeStreak=[todayLondon(),ydayLondon()].includes(st.lastDailyDate)?st.dailyStreak||0:0;
+  const shieldHeld=(st.streakShield||0)>=1;
+  const activeDates=[todayLondon(),ydayLondon(),...(shieldHeld?[twoDaysAgoLondon()]:[])];
+  const activeStreak=activeDates.includes(st.lastDailyDate)?st.dailyStreak||0:0;
   const bestStreak=Math.max(st.dailyLongestStreak||0,st.dailyStreak||0);
   const total=AddOneFinishes.metrics(st,unlocked,history).solved;
   const format=value=>Math.round(Number(value||0)).toLocaleString();
@@ -2547,12 +2893,23 @@ function renderStats(){
   const full=st.dailiesPlayed||0, classic=st.runsPlayed||0;
   const count=ACHIEVEMENTS.filter(item=>unlocked[item.id]).length;
   const next=ACHIEVEMENTS.find(item=>!unlocked[item.id]);
+  const fastest=st.fastestSolve;
+  const toughest=st.toughestSolve;
+  const hallMarkup=(fastest||toughest)?`
+    <section class="progressSection">
+      <h3>Hall of fame</h3>
+      <ul class="progressRows">
+        ${fastest?row(`Fastest solve ever<small>${escapeHtml(fastest.s)} → ${escapeHtml(fastest.l)}</small>`,fmtSec(fastest.ms)):''}
+        ${toughest?row(`Toughest leap solved<small>${escapeHtml(toughest.s)} → ${escapeHtml(toughest.l)}</small>`,`+${toughest.adds} ${toughest.adds===1?'letter':'letters'}`):''}
+      </ul>
+    </section>`:'';
   $('statsBody').innerHTML=`
     <div class="progressOverview">
-      <div class="progressStreak"><strong>${format(activeStreak)} ${activeStreak===1?'day':'days'}</strong><span>Daily streak</span></div>
+      <div class="progressStreak"><strong>${format(activeStreak)} ${activeStreak===1?'day':'days'}</strong><span>Daily streak${shieldHeld?' · 🛡 Shield ready':''}</span></div>
       <div><strong>${format(bestStreak)}</strong><span>Longest Daily streak</span></div>
       <div><strong>${format(total)}</strong><span>Puzzles solved</span></div>
     </div>
+    ${hallMarkup}
     <section class="progressSection">
       <h3>Recent play</h3>
       ${recent.length?`<ul class="progressRows">${recent.map(item=>row(
@@ -2581,9 +2938,11 @@ function renderStats(){
           ${row('Classic average time',classic?fmtSec((st.totalRunTimeMs||0)/classic):'—')}
           ${row('Classic accuracy',fmtPct(st.totalRunCorrect||0,st.totalRunPuzzles||0))}
           ${row('60s Rush runs',format(st.rushPlayed))}
+          ${row('Expert puzzles solved',format(st.totalExpertSolved))}
           ${row('Sudden Death best score',score(st.suddenPlayed,st.suddenBestScore))}
           ${row('Chill accuracy',fmtPct(st.totalChillCorrect||0,st.totalChillPuzzles||0))}
           ${row('Archive solves',format(st.totalArchiveCorrect))}
+          ${row('Streak Shield',shieldHeld?'Ready (1 missed day)':'Earned every 7-day streak')}
         </ul>
       </details>
     </section>
@@ -2598,8 +2957,38 @@ function renderStats(){
         )).join('')}</ul>
       </details>
       <button id="progressCollection" class="ghost">Open tile collection →</button>
+    </section>
+    <section class="progressSection">
+      <details class="progressDetails">
+        <summary>Transfer progress to another device</summary>
+        <p class="sub" style="margin:6px 0 10px">Copy a backup code to move your streak, stats, and tile collection to another browser or phone.</p>
+        <div class="backupActions">
+          <button id="copyBackupCode" class="ghost" type="button">Copy backup code</button>
+        </div>
+        <textarea id="backupCodeBox" class="backupBox" rows="3" placeholder="Paste a backup code here to restore…"></textarea>
+        <button id="restoreBackupCode" class="ghost" type="button">Restore progress</button>
+        <p id="backupStatus" class="sub" role="status" aria-live="polite"></p>
+      </details>
     </section>`;
   $('progressCollection').onclick=()=>{hideDialog($('statsModal'));openCollection();};
+  $('copyBackupCode').onclick=async()=>{
+    const code=exportProgressCode();
+    const box=$('backupCodeBox');if(box) box.value=code;
+    try{
+      if(!navigator.clipboard?.writeText) throw new Error();
+      await navigator.clipboard.writeText(code);
+      set('backupStatus','Backup code copied! Paste it on your other device.');
+    }catch{
+      box?.focus();box?.select();
+      set('backupStatus','Backup code generated above — copy it to transfer.');
+    }
+  };
+  $('restoreBackupCode').onclick=()=>{
+    const result=importProgressCode($('backupCodeBox')?.value||'');
+    if(!result.ok){set('backupStatus',result.error);return;}
+    renderFinishes();updateModeUI();renderStats();
+    set('backupStatus','Progress restored on this device!');
+  };
 }
 
   function openStats(){ renderStats(); showDialog($('statsModal'),'#statsClose'); }
@@ -2703,8 +3092,9 @@ function showHome(){
 function showGame(){
   document.body.classList.add('game-active');
   document.body.dataset.mode=mode;
-  $('modeTag').textContent=mode==='rush'?'60s Rush':'Chill';
-  $('modeTag').classList.toggle('hidden',mode!=='chill'&&mode!=='rush');
+  const tagText=mode==='rush'?(isExpert()?'60s Rush · Expert':'60s Rush'):mode==='chill'?(isExpert()?'Chill · Expert':'Chill'):isExpert()?'Expert':'';
+  $('modeTag').textContent=tagText;
+  $('modeTag').classList.toggle('hidden',!tagText);
   set('wordOneLabel','Word 1');
   $('row2').classList.remove('hidden');
   $('home').classList.add('hidden');
@@ -2760,15 +3150,22 @@ function startGuidedPuzzle(){
     return Array.from(m.values());
   }
 
-function startMode(which){
+function startMode(which, forcedDiff=null){
+  if((which==='daily'||which==='archive') && !loadedFullBank){
+    updateDailyUI();
+    return;
+  }
   finishedDuration=0;
   runFailed=false;
   manualPaused=false;
   rushBonusMs=0;
+  recordBeatenThisRun=false;
   mode=which;
-  currentDiff=selectedDifficulty();
+  currentDiff=which==='daily'?'mix':which==='archive'?(selectedChallenge?.diff||'mix'):(forcedDiff||getModeDifficulty(which));
   runDate=(which==='archive'||which==='daily')?(selectedChallenge?.date||todayLondon()):'';
   if(which==='daily' && runDate<todayLondon()) mode='archive';
+  const prevStats=getStats();
+  runRecordTarget=mode==='rush'?(prevStats.rushBestSolved||0):mode==='sudden'?(prevStats.suddenBestSolved||0):0;
   total=0; res=[]; idx=0; nexting=false; advanceQueued=false; puzzleTransitioning=false;
   runPausedTotalMs=0; pausedAt=0; pausedTotalMs=0;
 hintsLeft = startingHints(currentDiff, mode);
@@ -2785,8 +3182,8 @@ hintStage = 0;
 
 
   if(mode==='daily'||mode==='archive'){
-    if(mode==='daily' && isDailyDone(currentDiff)){
-      const ok=confirm(`You’ve already completed today’s Daily (${todayLondon()}) for ${currentDiff}. Replay anyway?`);
+    if(mode==='daily' && isDailyDone('mix')){
+      const ok=confirm(`You’ve already completed today’s Daily (${todayLondon()}). Replay anyway?`);
       if(!ok) return;
     }
     const curated=pool.filter(p=>p.daily);
@@ -2862,7 +3259,8 @@ hintStage = 0;
     if(!pz) return;
 
     if(k==='DEL'){
-      if(wordOneLocked){
+      const expert=(typeof currentDiff!=='undefined' && currentDiff==='expert');
+      if(wordOneLocked && !expert){
         aw=1;
         const pos=pz.xs.slice().reverse().find(i=>lChars[i]);
         if(pos!==undefined){lChars[pos]='';sfx('delete');}
@@ -2870,12 +3268,13 @@ hintStage = 0;
         requestAnimationFrame(highlight);
         return;
       }
+      if(wordOneLocked && expert) aw=1;
       const anyL=lChars.some(Boolean);
-      if(aw===1 && !anyL) aw=0;
+      if(aw===1 && !anyL && !wordOneLocked) aw=0;
       const target=(aw===0)?sChars:lChars;
       for(let i=target.length-1;i>=0;i--) if(target[i]){target[i]='';sfx('delete');break;}
       tiles($('t1'),pz.sl,sChars,null,0);
-      tiles($('t2'),pz.ll,lChars,pz.xs||pz.x,1);
+      tiles($('t2'),pz.ll,lChars,expert?null:(pz.xs||pz.x),1);
       const tilesNow=(aw===0)?$('t1').children:$('t2').children;
       const emptyIndex=target.findIndex(x=>!x);
       const activeIndex=emptyIndex===-1?tilesNow.length-1:Math.max(0,emptyIndex);
@@ -2897,8 +3296,9 @@ hintStage = 0;
     target[i]=k;
     sfx('key');
 
+    const expert=(typeof currentDiff!=='undefined' && currentDiff==='expert');
     tiles($('t1'),pz.sl,sChars,null,0);
-    tiles($('t2'),pz.ll,lChars,pz.xs||pz.x,1);
+    tiles($('t2'),pz.ll,lChars,expert?null:(pz.xs||pz.x),1);
     const cell=(aw===0?$('t1').children[i]:$('t2').children[i]);
     if(cell){
       cell.classList.remove('pop','ping'); void cell.offsetWidth; cell.classList.add('pop');
@@ -2923,6 +3323,7 @@ hintStage = 0;
         else if(openDialog.id==='unlockModal') finishUnlockReveals();
         else if(openDialog.id==='pauseModal') closePause();
         else if(openDialog.id==='exitModal') closeExitConfirm();
+        else if(openDialog.id==='modeBriefModal') hideDialog(openDialog);
         else if(openDialog.id==='archiveModal') hideDialog(openDialog);
         else closeModal();
         return;
@@ -2988,11 +3389,45 @@ hintStage = 0;
     catch{$('shareText').focus();$('shareText').select();set('shareStatus','Your text is selected. Copy it using your device’s copy command.');}
   });
   on('saveCard', saveResultCard);
-  document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{ $('modeSelect').value=btn.dataset.mode; updateModeUI(); }));
+  on('playDailyPrimary', ()=>{selectedChallenge=null;displayChallenge();startMode('daily');});
+  on('shareDailyHome', shareTodayDaily);
+  on('replayDailyHome', ()=>{selectedChallenge=null;displayChallenge();startMode('daily');});
+  on('retryBank', async()=>{
+    const btn=$('retryBank');
+    if(btn){btn.disabled=true;btn.textContent='Retrying…';}
+    await loadMaster();
+    updateModeUI();
+    if(btn){btn.disabled=false;btn.textContent='Retry';}
+  });
+  document.querySelectorAll('.modeCard[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+    const which=btn.dataset.mode;
+    selectedChallenge=null;displayChallenge();
+    if(isIntroSkipped(which)) startMode(which,getModeDifficulty(which));
+    else openModeBrief(which);
+  }));
+  document.querySelectorAll('.modeGear[data-gear]').forEach(btn=>btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    openModeBrief(btn.dataset.gear);
+  }));
+  on('briefClose',()=>hideDialog($('modeBriefModal')));
+  $('skipModeIntro')?.addEventListener('change',()=>{
+    if(briefMode){
+      saveMapValue(LSK_SKIP_INTRO,briefMode,!!$('skipModeIntro').checked);
+      renderModeCardBadges();
+    }
+  });
+  on('launchBriefMode',()=>{
+    const skip=!!$('skipModeIntro')?.checked;
+    const diff=selectedDifficulty();
+    saveMapValue(LSK_SKIP_INTRO,briefMode,skip);
+    saveMapValue(LSK_MODE_DIFF,briefMode,diff);
+    hideDialog($('modeBriefModal'));
+    updateModeUI();
+    startMode(briefMode,diff);
+  });
   on('play', ()=>startMode('run'));
   on('daily', ()=>startMode('daily'));
   on('sudden', ()=>startMode('sudden'));
-  on('startSelected', ()=>{selectedChallenge=null;displayChallenge();startMode(($('modeSelect') && $('modeSelect').value) || 'run');});
 on('themeToggle', toggleTheme);
 on('soundToggle', toggleSound);
 on('soundToggleGame', toggleSound);
@@ -3014,9 +3449,13 @@ on('hintBtn', useHint);
   on('again', ()=>{
     closeModal();
     if(mode==='tutorial') return startGuidedPuzzle();
-    if(mode==='daily') return startMode('run');
+    if(mode==='daily'){
+      if(dailyHandoffAction==='expert'){saveMapValue(LSK_MODE_DIFF,'run','expert');return openModeBrief('run');}
+      if(dailyHandoffAction==='rush') return openModeBrief('rush');
+      return startMode('run',getModeDifficulty('run'));
+    }
     if(mode==='archive') return openArchive();
-    startMode(mode);
+    startMode(mode,currentDiff);
   });
   on('copy', copyShare);
   on('submitScoreBtn', submitScore);
@@ -3080,6 +3519,11 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 }
 
   setInterval(()=>{ if(inRun && (mode==='sudden'||mode==='rush')) ensureSuddenBuffer(); }, 500);
+  setInterval(()=>{
+    if(!inRun && !$('home').classList.contains('hidden') && !$('dailyTrophyBar')?.classList.contains('hidden')){
+      set('dailyCountdown',nextDailyCountdownText());
+    }
+  }, 30000);
 
 
 })();

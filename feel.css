@@ -12,6 +12,10 @@ button.installGame:hover:not(:disabled){color:var(--t)}
 .archiveCalHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}
 .archiveCalHeader b{font-family:Georgia,serif;font-size:18px;font-weight:400}
 .archiveCalHeader button{width:36px;height:36px;min-height:36px;padding:0}
+.archiveMeter{display:grid;gap:6px;margin:2px 0 12px}
+.archiveMeterTop{font-size:11px;color:var(--m);font-weight:600;font-variant-numeric:tabular-nums}
+.backupActions{display:flex;gap:8px;margin-bottom:8px}
+.backupBox{font:11px/1.4 monospace;resize:vertical;margin-bottom:8px}
 .archiveCalendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:10px}
 .calWeekday{text-align:center;font-size:10px;letter-spacing:.12em;color:var(--m);padding:4px 0}
 .calDay{position:relative;display:grid;place-items:center;min-height:40px;padding:0;border-radius:10px;border:1px solid var(--b);background:var(--panel2);color:var(--t);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -41,6 +45,53 @@ body.game-paused #game{filter:blur(16px);opacity:.12;pointer-events:none;user-se
 .recapPair b{font-weight:750}
 .recapPair mark,.resultHighlight mark{background:transparent;color:var(--a);font-weight:800}
 .recapRow small{color:var(--m);font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.recapDiff{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--b);color:var(--m);vertical-align:middle}
+.recapDiff.easy{color:var(--g);border-color:color-mix(in srgb,var(--g) 40%,var(--b))}
+.recapDiff.hard{color:var(--a);border-color:color-mix(in srgb,var(--a) 45%,var(--b))}
+#puzzleMeta[data-pdiff="easy"]{color:var(--g)}
+#puzzleMeta[data-pdiff="hard"]{color:var(--a)}
+.briefSheet{max-width:460px;display:grid;gap:14px}
+.briefVisual{padding:14px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--b);min-height:84px;display:grid;place-items:center;overflow:hidden}
+.bvClassic,.bvRush,.bvSudden{width:100%;display:grid;gap:9px}
+.bvPips{display:flex;justify-content:center;gap:5px}
+.bvPips span{width:20px;height:22px;border-radius:5px;display:grid;place-items:center;font-size:12px;font-weight:750;border:1px solid var(--b);color:var(--m);animation:bvPipLight 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * .22s)}
+@keyframes bvPipLight{0%,12%{background:transparent;border-color:var(--b);color:var(--m);transform:scale(1)}22%,65%{background:var(--g);border-color:var(--g);color:var(--bg);transform:scale(1.06)}80%,100%{background:transparent;border-color:var(--b);color:var(--m);transform:scale(1)}}
+.bvClassicRow,.bvRushTop,.bvSuddenTop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:650}
+.bvStreakChip{color:var(--a);animation:bvPulseSoft 2.4s ease-in-out infinite}
+.bvTimer60,.bvClock,.bvSub{color:var(--m);font-size:11px;font-weight:500}
+.bvClock{font-weight:700;letter-spacing:.08em;font-size:10px}
+.bvPlusFour{color:var(--g);font-weight:800;font-size:13px;animation:bvPlusPop 2.8s ease-in-out infinite}
+@keyframes bvPlusPop{0%,42%{opacity:.25;transform:translateY(4px) scale(.9)}52%,76%{opacity:1;transform:translateY(-2px) scale(1.12)}90%,100%{opacity:.25;transform:translateY(0) scale(.95)}}
+.bvTrack{height:8px;border-radius:999px;background:var(--panel);border:1px solid var(--b);overflow:hidden}
+.bvFill{display:block;height:100%;border-radius:999px}
+.rushFill{background:linear-gradient(90deg,var(--w),var(--g));width:72%;animation:bvRushBar 2.8s ease-in-out infinite}
+@keyframes bvRushBar{0%{width:84%}48%{width:38%}58%{width:68%}100%{width:84%}}
+.bvChill{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+.bvChillTiles{display:flex;gap:5px}
+.bvChillTiles span{width:28px;height:34px;border-radius:6px;display:grid;place-items:center;font-size:14px;font-weight:750;background:color-mix(in srgb,var(--g) 28%,var(--tile));color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--g) 55%,#0003);animation:bvBreathe 4.2s ease-in-out infinite}
+.bvChillTiles span:nth-child(2){animation-delay:.3s}.bvChillTiles span:nth-child(3){animation-delay:.6s}.bvChillTiles span:nth-child(4){animation-delay:.9s}
+@keyframes bvBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.bvInfinity{display:grid;gap:2px;text-align:left}
+.bvInfinity b{font-family:Georgia,serif;font-size:28px;line-height:.9;font-weight:400;color:var(--g)}
+.bvInfinity small{font-size:11px;color:var(--m)}
+.bvLife{display:inline-flex;align-items:center;gap:6px;color:var(--r);font-weight:700}
+.bvLife i{width:8px;height:8px;border-radius:50%;background:var(--r);display:inline-block;animation:bvHeart 1.3s ease-in-out infinite}
+@keyframes bvHeart{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
+.bvTimer15{color:var(--r);font-weight:750;font-variant-numeric:tabular-nums}
+.suddenFill{background:linear-gradient(90deg,var(--r),var(--a));width:100%;animation:bvSuddenBar 2.6s linear infinite}
+@keyframes bvSuddenBar{0%{width:100%}85%{width:14%}100%{width:100%}}
+@keyframes bvPulseSoft{0%,100%{opacity:.85}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bvPips span,.bvStreakChip,.bvPlusFour,.rushFill,.bvChillTiles span,.bvLife i,.suddenFill{animation:none!important}}
+.briefDesc{margin:0;font-size:14px;color:var(--m);line-height:1.5}
+.briefPills{display:flex;flex-wrap:wrap;gap:6px}
+.briefPills span{font-size:11px;font-weight:650;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--b);color:var(--t)}
+.briefDiffBlock{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--b)}
+.briefDiffButtons{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%}
+.briefDiffButtons button{flex:1;min-width:58px;padding:6px 6px;font-size:11px}
+.briefDiffDesc{margin:0;min-height:18px}
+.briefSkip{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--m);cursor:pointer;user-select:none;padding:2px 0}
+.briefSkip input{width:16px;height:16px;margin:0;accent-color:var(--a);cursor:pointer;flex-shrink:0}
+.briefSheet .actions{margin-top:4px}
 .finishProgress>span{transition:width 720ms cubic-bezier(.22,1,.36,1)}
 @media(prefers-reduced-motion:reduce){.finishProgress>span{transition:none}}
 #shareFallback{margin-top:16px}#shareFallback label{display:block;color:var(--m);font-size:13px}
@@ -70,7 +121,8 @@ body.game-active .kbwrap{position:relative;flex-shrink:0}
 .gameCard[data-stage="transform"] #row1 .lbl{opacity:.65}
 .gameCard[data-stage="solved"] .clues{opacity:.65}
 .resultBar{grid-template-columns:1fr;min-height:28px}
-.game-active .resultBar{min-height:28px}
+.game-active .resultBar{min-height:36px}
+.solveBreakdown{text-align:center;font-size:11px;color:var(--m);margin-top:2px;font-variant-numeric:tabular-nums}
 .kb #next.contextualNext{width:100%;min-height:48px!important;border-radius:12px;margin-top:8px;font-size:14px;font-weight:700;letter-spacing:.01em;animation:nextArrive .2s ease-out}
 .progress{align-items:center;gap:6px;min-height:22px}
 .pip,.pip.active,:root[data-theme] .pip{display:grid;place-items:center;width:17px;height:19px;flex:0 1 17px;border:1px solid var(--b);background:transparent;outline:none;border-radius:4px;opacity:1;line-height:1;font-size:15px;font-weight:700}

@@ -1,7 +1,7 @@
 /* Spoiler-free sharing and validated challenge links. */
 (function(root){
   const firstDate='2026-07-15';
-  const diffs=['easy','medium','hard','mix'];
+  const diffs=['easy','medium','hard','mix','expert'];
   function validDate(value,today){
     return /^\d{4}-\d{2}-\d{2}$/.test(value||'') && value>=firstDate && value<=today &&
       !Number.isNaN(Date.parse(value+'T12:00:00Z')) && new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;
@@ -29,7 +29,7 @@
       ? `${solved} solved · ${result.score.toLocaleString('en-GB')} points`
       : `${solved}/${count} solved · ${result.score.toLocaleString('en-GB')} points`;
     const text=['Add One — '+label,summaryLine,
-      ({mix:'Mixed',easy:'Easy',medium:'Medium',hard:'Hard'}[result.diff]||'Mixed')+' · '+(result.mode==='chill'?'No timer':(result.durationMs/1000).toFixed(1)+'s'),
+      ({mix:'Mixed',easy:'Easy',medium:'Medium',hard:'Hard',expert:'Expert'}[result.diff]||'Mixed')+' · '+(result.mode==='chill'?'No timer':(result.durationMs/1000).toFixed(1)+'s'),
       rows.join('\n'),'🟩 Solved · 🟨 With hint · ⬜ Revealed',daily?'Try the same challenge:':'Play Add One:',url.href].join('\n');
     return {title:'Add One — '+label,text,url:url.href};
   }

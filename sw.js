@@ -1,4 +1,4 @@
-const CACHE_NAME='add-one-v18-daily-cta';
+const CACHE_NAME='add-one-v23-comprehensive';
 const CORE_ASSETS=[
   './',
   './index.html',
@@ -19,7 +19,8 @@ const CORE_ASSETS=[
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './og-card.png'
 ];
 
 
