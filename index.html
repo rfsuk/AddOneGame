@@ -1234,6 +1234,82 @@ function buildRun(pool, take, seedBase = null) {
   return selection;
 }
 
+function buildDailyRun(pool, dateStr, diff='mix', take=10){
+  const uniqueMap=new Map();
+  for(const p of pool){
+    const key=p.s+'|'+p.l;
+    if(!uniqueMap.has(key)) uniqueMap.set(key,p);
+  }
+  const canonical=[...uniqueMap.values()].sort((a,b)=>a.s.localeCompare(b.s)||a.l.localeCompare(b.l));
+  if(canonical.length<=take) return buildRun(canonical, Math.min(take,canonical.length), `aol|${dateStr}|${diff}`);
+
+  const epochStart=Date.parse('2026-07-15T00:00:00Z');
+  const dayMs=86400000;
+  const parsed=Date.parse(dateStr+'T00:00:00Z');
+  const dayNum=Number.isFinite(parsed)?Math.floor((parsed-epochStart)/dayMs):0;
+  const edge=p=>p.adds===1&&['start','end'].includes(p.insertPattern);
+
+  const buckets=diff==='mix'
+    ? [['easy',2],['medium',4],['hard',4]].map(([d,count])=>({tag:d,count,items:canonical.filter(p=>p.d===d)}))
+    : [{tag:diff,count:take,items:canonical.slice()}];
+  const minDays=Math.min(...buckets.map(b=>Math.floor(b.items.length/b.count)));
+  if(minDays<2) return buildRun(canonical, take, `aol|${dateStr}|${diff}`);
+  const cycleDays=Math.max(1, Math.min(300, minDays - Math.min(10, Math.floor(minDays*.05))));
+  const cycle=Math.floor(dayNum/cycleDays);
+  const dayInCycle=((dayNum%cycleDays)+cycleDays)%cycleDays;
+
+  const decks=buckets.map(b=>({
+    tag:b.tag,
+    count:b.count,
+    source:b.items,
+    cards:seededPick(b.items,b.items.length,`aol-daily-deck-v2|${diff}|${b.tag}|${cycle}|0`),
+    used:new Set(),
+    cursor:0,
+    sub:0
+  }));
+
+  function drawFromDeck(deck, need, usedStarts, usedEnds, edgeState){
+    const picked=[];
+    for(let attempt=0;attempt<2 && picked.length<need;attempt++){
+      while(deck.cursor<deck.cards.length && deck.used.has(deck.cursor)) deck.cursor++;
+      for(let i=deck.cursor;i<deck.cards.length && picked.length<need;i++){
+        if(deck.used.has(i)) continue;
+        const p=deck.cards[i];
+        if(usedStarts.has(p.s)||usedEnds.has(p.l)) continue;
+        if(edge(p) && edgeState.count>=edgeState.limit) continue;
+        deck.used.add(i);
+        picked.push(p);
+        usedStarts.add(p.s);usedEnds.add(p.l);
+        if(edge(p)) edgeState.count++;
+      }
+      if(picked.length<need){
+        deck.sub++;
+        deck.cards=seededPick(deck.source,deck.source.length,`aol-daily-deck-v2|${diff}|${deck.tag}|${cycle}|${deck.sub}`);
+        deck.used.clear();
+        deck.cursor=0;
+      }
+    }
+    return picked;
+  }
+
+  let selection=[];
+  for(let d=0;d<=dayInCycle;d++){
+    const dayPick=[], usedStarts=new Set(), usedEnds=new Set();
+    const edgeState={count:0,limit:2};
+    for(const deck of decks){
+      dayPick.push(...drawFromDeck(deck, deck.count, usedStarts, usedEnds, edgeState));
+    }
+    if(d===dayInCycle) selection=dayPick;
+  }
+
+  if(selection.length<take) return buildRun(canonical, take, `aol|${dateStr}|${diff}`);
+  const rank={easy:0,medium:1,hard:2};
+  selection.sort((a,b)=>(rank[a.d]??1)-(rank[b.d]??1) || (a.quality||0)-(b.quality||0) || a.adds-b.adds || a.ll-b.ll);
+  const ordered=selection.slice();
+  const arc=selection.length===10 ? [0,1,3,2,5,4,7,6,8,9] : ordered.map((_,i)=>i);
+  return arc.map(i=>ordered[i]);
+}
+
   // -------------------- Leaderboard (local) --------------------
   function loadLead(){try{const raw=store.get(LSK_LEAD);const a=raw?JSON.parse(raw):[];return Array.isArray(a)?a:[];}catch{return []}}
   function saveLead(list){store.set(LSK_LEAD,JSON.stringify(list.slice(0,60)))}
@@ -3186,11 +3262,8 @@ hintStage = 0;
       const ok=confirm(`You’ve already completed today’s Daily (${todayLondon()}). Replay anyway?`);
       if(!ok) return;
     }
-    const curated=pool.filter(p=>p.daily);
-    if(curated.length>=10) pool=curated;
     size=Math.min(10, pool.length);
-    const seedBase=`aol|${runDate}|${currentDiff}`;
-    run = buildRun(pool, size, seedBase);
+    run = buildDailyRun(pool, runDate, currentDiff, size);
   }else if(mode==='sudden'||mode==='rush'){
     size=999999;
     run = buildRun(pool, Math.min(300, pool.length));

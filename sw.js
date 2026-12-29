@@ -1,4 +1,4 @@
-const CACHE_NAME='add-one-v23-comprehensive';
+const CACHE_NAME='add-one-v24-daily-deck';
 const CORE_ASSETS=[
   './',
   './index.html',
